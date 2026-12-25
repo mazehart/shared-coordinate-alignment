@@ -1,0 +1,72 @@
+# Reproduction Guide
+
+## Repository Structure
+
+- [sca/](../sca/): Core coordinate operations, model utilities and attribute basis estimation.
+- [baselines/](../baselines/): RAVEL/MDAS, LRE and GFR comparison methods.
+- [preprocessing/](../preprocessing/): Name sampling, reference sets, factual answers and matched trial construction.
+- [experiments/](../experiments/): Reading, writing, coordinate correspondence, ablation, indirect evaluation and role composition.
+- [configs/](../configs/): Experimental parameters and selected attribute dimensions.
+- [results/](../results/): Aggregate results.
+- [scripts/](../scripts/) and [tests/](../tests/): Reproduction checks and unit tests.
+
+## Installation
+
+For the core coordinate operations and CPU tests:
+
+```bash
+pip install -e .
+```
+
+For model-based experiments, install the dependencies in [requirements.txt](../requirements.txt) in a compatible GPU environment. See [baseline dependencies](upstream.md) for the pinned upstream versions.
+
+The model loader accepts local Hugging Face checkpoints via `SCA_MODEL_ROOT` or individual model path overrides. It can also use existing Hugging Face snapshots; weights are not bundled.
+
+## Quick Start
+
+The core coordinate replacement operation can be used independently of model loading. Given a representation, the reference mean, an orthonormal attribute basis, and target coordinates:
+
+```python
+import numpy as np
+from sca.coordinates import replace
+
+state = np.array([1.0, 2.0, 3.0])
+mean = np.zeros(3)
+basis = np.array([[1.0], [0.0], [0.0]])
+target = np.array([4.0])
+
+edited = replace(state, mean, basis, target)
+print(edited)  # [4. 2. 3.]
+```
+
+The selected attribute coordinate changes; the orthogonal component remains unchanged.
+
+## Experiment Reproduction
+
+The full experiments require model checkpoints and the reference/held-out data and artifacts described in [Data and Reproducibility](data.md). The aggregate results are included; raw inputs, activation caches and model weights are not distributed in this repository.
+
+```bash
+# List experiment commands
+sca --list
+
+# Verify the core implementation
+bash scripts/check.sh
+
+# Validate reading from a prepared data root
+sca --data-root ./data coordinate-controls --check
+
+# Attribute writing and role composition
+CUDA_VISIBLE_DEVICES=0 sca --data-root ./data --seed 1 interference llama-8b
+CUDA_VISIBLE_DEVICES=0 sca --data-root ./data --seed 2 compose-roles qwen3-8b
+
+# A single generation run (one model and one seed)
+CUDA_VISIBLE_DEVICES=0 sca --data-root ./data --seed 0 indirect-qa glm4-9b
+
+# Full 27B evaluation requires all three frozen pairs.csv files
+# (three models × three seeds, 8,100 pairs in total).
+# Check the prepared data before scoring.
+sca --data-root ./data judge-indirect-qa data
+CUDA_VISIBLE_DEVICES=0 sca --data-root ./data judge-indirect-qa judge
+```
+
+The experimental settings, including selected widths, are fixed in [configs/](../configs/). See the data guide before running against existing checkpoints or generating new ones.
