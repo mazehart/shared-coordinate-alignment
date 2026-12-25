@@ -67,14 +67,6 @@
     "module": "baselines.lre.paired_scoring",
     "cwd": "runs/lre_six_20261223"
   },
-  "select-reference": {
-    "module": "baselines.lre.select_reference",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "read-full": {
-    "module": "baselines.lre.read_full",
-    "cwd": "runs/lre_six_20261223"
-  },
   "freeze-pairs": {
     "module": "preprocessing.freeze_pairs",
     "cwd": "runs/lre_six_20261223"
@@ -190,14 +182,6 @@
   "gfr-verify": {
     "module": "tools.gfr_verify",
     "cwd": "runs/gfr_matched/read"
-  },
-  "lre-score": {
-    "module": "baselines.lre.score",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "lre-fit": {
-    "module": "baselines.lre.adapter",
-    "cwd": "runs/lre_six_20261223"
   },
   "lre-fit-matched": {
     "module": "baselines.lre.read_adapter",
