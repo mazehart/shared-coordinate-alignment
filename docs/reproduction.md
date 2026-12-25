@@ -1,18 +1,5 @@
 # Reproduction Guide
 
-## Repository Structure
-
-- [run.py](../run.py): Entry point for every experiment.
-- [method/](../method/): Coordinate operations, attribute basis estimation, reading and writing.
-- [baselines/](../baselines/): RAVEL/MDAS, LRE and GFR comparison methods.
-- [preprocessing/](../preprocessing/): Name sampling, reference sets, factual answers and matched trial construction.
-- [experiments/](../experiments/): Coordinate correspondence, ablation, indirect evaluation and role composition.
-- [common/](../common/): Model loading, scoring, metrics and paths.
-- [tools/](../tools/): Audits and one-off checks.
-- [configs/](../configs/): Experimental parameters and selected attribute dimensions.
-- [results/](../results/): Aggregate results.
-- [scripts/](../scripts/) and [tests/](../tests/): Reproduction checks and unit tests.
-
 ## Installation
 
 The repository is run in place; no package installation is needed. The core coordinate operations and CPU tests only require NumPy:
@@ -73,3 +60,20 @@ CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data judge-indirect-qa judge
 ```
 
 The experimental settings, including selected widths, are fixed in [configs/](../configs/). See the data guide before running against existing checkpoints or generating new ones.
+
+## Results and Commands
+
+Preprocessing commands are listed by `python run.py --list`.
+
+| Result | Commands |
+|---|---|
+| [reading_baselines.csv](../results/reading_baselines.csv) | `select-width`, `read-attributes`, `industry-read`, `ravel-probe`, `lre-read`, `lre-read-industry`, `gfr-read` |
+| [writing_sca.csv](../results/writing_sca.csv) | `write-matched` |
+| [writing_baselines.csv](../results/writing_baselines.csv) | `lre-write`, `lre-write-industry`, `ravel-mdas`, `ravel-mdas-industry` |
+| [reading_coordinate_controls.csv](../results/reading_coordinate_controls.csv) | `coordinate-controls` |
+| [attribute_removal.csv](../results/attribute_removal.csv) | `attribute-ablation` |
+| [factual_layer_scan.csv](../results/factual_layer_scan.csv) | `layer-scan` |
+| [interference.csv](../results/interference.csv) | `interference` |
+| [indirect_qa.csv](../results/indirect_qa.csv) | `indirect-qa`, `judge-indirect-qa` |
+| [role_composition.csv](../results/role_composition.csv) | `compose-roles` |
+| [position_agreement.csv](../results/position_agreement.csv) | `name-position`, `position-summary` |

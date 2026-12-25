@@ -1,73 +1,77 @@
 # 语言模型中姓名与属性概念的共享坐标
 
-[English](README.md) · [中文](README_zh.md)
+[English](README.md) | 中文
 
-![图 1：姓名与独立属性词共享属性坐标。](assets/figure1.png)
+语言模型知道居里夫人是物理学家，也能单独表示“物理学家”这个词。模型内部，这个名字和这个词是否共用一套坐标？本仓库是共享坐标对齐（Shared Coordinate Alignment，SCA）的代码，用来检验这个问题。
+
+![把 Marie Curie 和 Physicist 投影到同一组职业方向上](assets/figure1.png)
 
 ## 方法
 
-共享坐标对齐（SCA）通过回答分数的梯度确定属性方向，在共同坐标系中比较姓名与独立属性词以读取属性，并替换对应坐标以写入目标属性。
+对职业、出生城市等每个属性，SCA 计算模型回答分数对姓名隐藏状态的梯度，取其中最主要的方向作为该属性的基。姓名和单独的词都投影到这组基上，中间不训练任何映射。
 
-## 实验结果
+- **读取**：比较姓名与各候选词的坐标，按匹配程度排序。
+- **写入**：把姓名的坐标换成目标词的坐标，其余部分不变，再问一遍同样的问题。
 
-**读取**：七类属性、三组测试的平均平衡准确率（%）。
+替换操作见 [method/coordinates.py](method/coordinates.py) 中的 `replace`。
+
+## 结果
+
+实验使用 Llama-3.1-8B-Instruct、Qwen3-8B 和 GLM-4-9B-0414，涉及七个属性：出生城市、国家、大洲，职业、行业、职业领域，以及性别。标准答案取自模型自己的回答，而不是外部事实。下表是七个属性、三组测试（每组 100 个姓名）的平均值。
+
+读取，平衡准确率（%）：
 
 | 模型 | RAVEL | LRE | GFR | SCA |
 |---|---:|---:|---:|---:|
-| Llama 3.1 8B | 51.39 | 48.61 | 53.22 | **61.69** |
-| Qwen3 8B | 44.73 | 44.19 | 50.24 | **58.86** |
-| GLM-4 9B | 48.95 | 39.22 | 47.99 | **58.91** |
+| Llama | 51.39 | 48.61 | 53.22 | **61.69** |
+| Qwen | 44.73 | 44.19 | 50.24 | **58.86** |
+| GLM | 48.95 | 39.22 | 47.99 | **58.91** |
 
-**写入**：七类属性、三组配对测试的平均目标命中率（%）。RAVEL 写入实验尚在进行。
+SCA 在出生城市、出生国家和职业上优势最明显。性别和职业领域则是 RAVEL 探针在三个模型上都更好。
+
+写入，修改后目标答案在候选中排第一的比例（%）：
 
 | 模型 | LRE | SCA |
 |---|---:|---:|
-| Llama 3.1 8B | 45.69 | **83.94** |
-| Qwen3 8B | 47.08 | **85.35** |
-| GLM-4 9B | 44.19 | **72.50** |
+| Llama | 45.69 | **83.94** |
+| Qwen | 47.08 | **85.35** |
+| GLM | 44.19 | **72.50** |
 
-## 使用方法
+RAVEL 的写入实验还没有跑完，这里暂不列出。各属性的具体数字见 [results/](results/README.md)。
+
+## 运行
+
+所有命令都在仓库根目录执行，不需要安装本项目。单元测试只依赖 NumPy，用 CPU 即可：
+
+```bash
+pip install numpy
+bash scripts/check.sh
+```
+
+实验还需要 GPU、`requirements.txt` 中的依赖、模型权重和准备好的数据：
 
 ```bash
 pip install -r requirements.txt
-bash scripts/check.sh          # CPU 单元测试
-python run.py --list           # 列出全部实验
+export SCA_MODEL_ROOT=/path/to/models
+
+python run.py --list
 CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 1 interference llama-8b
 ```
 
-请在仓库根目录运行。实验需要本地模型权重和准备好的数据，仓库中不包含；见[数据说明](docs/data.md)和[复现说明](docs/reproduction.md)。
+仓库不包含模型权重、姓名列表和隐藏状态缓存，因此只克隆代码还不能直接跑实验。所需文件见 [docs/data.md](docs/data.md)，每项结果对应的命令见 [docs/reproduction.md](docs/reproduction.md)。
 
-## 仓库结构
+## 代码结构
 
-```text
-run.py            所有实验的统一入口
-method/           坐标运算、属性基、读取与写入
-baselines/        LRE、RAVEL/MDAS 与 GFR
-preprocessing/    姓名、参考集、回答与配对测试的准备
-experiments/      对照、消融与评测
-common/           模型加载、打分、指标与路径
-tools/            审计和一次性检查
-configs/          实验参数与选定宽度
-results/          汇总结果
-```
-
-## 结果与命令对照
-
-| 结果 | 命令 |
+| 目录 | 内容 |
 |---|---|
-| [reading_baselines.csv](results/reading_baselines.csv) | `select-width`, `read-attributes`, `industry-read`, `ravel-probe`, `lre-read`, `lre-read-industry`, `gfr-read` |
-| [writing_sca.csv](results/writing_sca.csv) | `write-matched` |
-| [writing_baselines.csv](results/writing_baselines.csv) | `lre-write`, `lre-write-industry`, `ravel-mdas`, `ravel-mdas-industry` |
-| [reading_coordinate_controls.csv](results/reading_coordinate_controls.csv) | `coordinate-controls` |
-| [attribute_removal.csv](results/attribute_removal.csv) | `attribute-ablation` |
-| [factual_layer_scan.csv](results/factual_layer_scan.csv) | `layer-scan` |
-| [interference.csv](results/interference.csv) | `interference` |
-| [indirect_qa.csv](results/indirect_qa.csv) | `indirect-qa`, `judge-indirect-qa` |
-| [role_composition.csv](results/role_composition.csv) | `compose-roles` |
-| [position_agreement.csv](results/position_agreement.csv) | `name-position`, `position-summary` |
+| `method/` | 属性基、读取与写入 |
+| `baselines/` | LRE、RAVEL 和 GFR |
+| `preprocessing/` | 姓名抽样、模型回答和测试配对 |
+| `experiments/` | 对照、消融、间接提问和角色构造 |
+| `common/` | 模型加载、打分、指标和路径 |
+| `tools/` | 审计和一次性检查 |
+| `configs/`、`results/` | 固定参数和汇总结果 |
 
 ## 论文
 
-*Shared Coordinates Between Names and Attribute Concepts in Language Models*（稿件准备中）。
-
-[复现说明](docs/reproduction.md) · [详细结果](results/README.md)
+论文正在准备中，公开后会补上引用信息。
