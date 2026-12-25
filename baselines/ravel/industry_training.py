@@ -1,3 +1,4 @@
+# Adapted from RAVEL (https://github.com/explanare/ravel), MIT License, Copyright (c) 2024 Jing Huang.
 from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import collections
 import numpy as np

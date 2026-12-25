@@ -75,3 +75,7 @@ CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 1 interference ll
 ## 论文
 
 论文正在准备中，公开后会补上引用信息。
+
+## 许可证
+
+代码采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)：可用于学术研究、教学等非商业用途，禁止商用。改编自 RAVEL 的代码仍适用其 MIT 许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

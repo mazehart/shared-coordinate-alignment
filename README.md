@@ -75,3 +75,7 @@ Model weights, name lists and cached hidden states are not in this repository, s
 ## Paper
 
 The manuscript is in preparation. A citation will be added when it is available.
+
+## License
+
+The code is released under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Academic research, teaching and other noncommercial uses are allowed; commercial use is not. Code adapted from RAVEL keeps its MIT License, as noted in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
