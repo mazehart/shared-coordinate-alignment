@@ -12,7 +12,14 @@ MODEL_IDS={
 OVERRIDE={"llama-8b":"PERSONA_MODEL","qwen27b":"PERSONA_JUDGE"}
 def model_path(key):
  override=os.environ.get("SCA_"+key.upper().replace("-","_")+"_PATH") or os.environ.get(OVERRIDE.get(key,""))
- return str(Path(override).expanduser() if override else MODEL_ROOT/MODEL_IDS[key].split("/")[-1])
+ if override: return str(Path(override).expanduser())
+ local=MODEL_ROOT/MODEL_IDS[key].split("/")[-1]
+ if local.is_dir() or os.environ.get("SCA_MODEL_ROOT"): return str(local)
+ try:
+  from huggingface_hub import snapshot_download
+  return snapshot_download(MODEL_IDS[key],local_files_only=True)
+ except (ImportError, OSError, ValueError):
+  return str(local)
 SUBJECTS={k:model_path(k) for k in MODEL_IDS if k!="qwen27b"}
 LLAMA=SUBJECTS["llama-8b"]
 JUDGE=model_path("qwen27b")
