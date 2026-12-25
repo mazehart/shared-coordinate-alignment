@@ -130,8 +130,8 @@ def encode_words(values):
         cache={v:h for b in blobs for v,h in zip(b['values'],b['x'])}
         return torch.tensor(np.stack([cache[v] for v in values])).double()
     from transformers import AutoTokenizer,AutoConfig,AutoModelForCausalLM
-    sys.path.insert(0,str(R.parent/'tools'))
-    from models import SUBJECTS
+    sys.path.insert(0,str(R.parent/'src'))
+    from sca.models import SUBJECTS
     path=SUBJECTS[m]
     tok=AutoTokenizer.from_pretrained(path,local_files_only=True)
     cfg=AutoConfig.from_pretrained(path,local_files_only=True)

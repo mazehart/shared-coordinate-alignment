@@ -1,6 +1,7 @@
 """Role construction on one fixed mean-name state; real providers only supply attribute strings."""
 import csv,json,os,sys,statistics as st
 from pathlib import Path
+from sca.coordinates import contribution
 import torch
 import reference_direct as ref
 ROOT=Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ def choose_placeholder(tok,prefix,suffixes):
 @torch.inference_mode()
 def run(m):
     assert os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-')
-    sys.path.insert(0,str(PROJECT/'tools'));import lm
+    sys.path.insert(0,str(PROJECT/'src'));from sca import lm
     torch.cuda.set_per_process_memory_fraction(.55)
     old,paths,z,targets,_=ref.plan(m);k=ref.widths(m);d=M[m]
     tok,model=lm.load(m,'float32');dev=model.device
@@ -55,7 +56,7 @@ def run(m):
         scale=pp.square().sum(1).mean().sqrt()/C.square().sum(1).mean().sqrt()
         assert torch.isfinite(scale) and scale>0
         v=[vals.index(r['profile'][a]) for r in old['rows']]
-        addition+=(scale*C[v])@U.T
+        addition+=contribution(scale*C[v],U)
         print(m,a,k[a],'scale',float(scale),flush=True)
     assert torch.isfinite(addition).all()
     blank=mu.float();constructed=(mu+addition).float()

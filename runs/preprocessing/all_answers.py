@@ -27,7 +27,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    import lm
+    from sca import lm
     tok, model = lm.load(args.model, 'float32')
     tok.padding_side = 'left'
     dev = model.device

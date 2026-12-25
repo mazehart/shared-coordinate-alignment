@@ -1,5 +1,6 @@
 """Direct replacement 20 vs reading-selected k, no reset."""
 from pathlib import Path
+from sca.coordinates import replace as replace_coordinates
 import argparse,csv,json,os,torch
 D=Path(__file__).resolve().parent
 R=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else D.parents[1]
@@ -76,7 +77,7 @@ def report(m):
 def run(m):
     assert os.environ['CUDA_VISIBLE_DEVICES'].startswith('GPU-')
     torch.cuda.set_per_process_memory_fraction(.45)
-    import lm
+    from sca import lm
     tok, model = lm.load(m, 'float32')
     dev=model.device
     d=M[m]
@@ -135,7 +136,7 @@ def run(m):
                 sl=slice(left-begin,right-begin)
                 x=h[sl,pos[-1]].double()
                 u=V[a,k]
-                h[sl,pos[-1]]=(x+(C[a,k][left-i:right-i]-(x-mu_last.double())@u)@u.T).to(h.dtype)
+                h[sl,pos[-1]]=(replace_coordinates(x,mu_last.double(),u,C[a,k][left-i:right-i])).to(h.dtype)
             i=nxt
         assert i==batch
         return (h,)+tuple(output[1:]) if isinstance(output,tuple) else h

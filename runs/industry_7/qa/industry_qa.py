@@ -4,8 +4,8 @@ from pathlib import Path
 import torch
 HERE=Path(__file__).resolve().parent
 RUNS=HERE.parents[1]
-sys.path.insert(0,str(RUNS.parent/'tools'))
-import lm
+sys.path.insert(0,str(RUNS.parent/'src'))
+from sca import lm
 INDUSTRIES=['Activism','Business','Companions','Computer Science','Dance','Design','Engineering','Explorers','Film and Theatre','Fine Arts','Government','History','Individual Sports','Invention','Language','Law','Math','Media Personality','Medicine','Military','Music','Natural Sciences','Outlaws','Philosophy','Religion','Social Sciences','Team Sports']
 wordings=['Which of these industries does this person belong to: '+', '.join(order)+'?' for order in (INDUSTRIES,INDUSTRIES[::-1])]
 how='Answer with the industry only.'

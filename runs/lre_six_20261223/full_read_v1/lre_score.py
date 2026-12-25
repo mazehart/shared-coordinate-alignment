@@ -2,7 +2,7 @@
 import sys,os,json,csv,statistics as st
 from pathlib import Path
 os.environ['CUDA_VISIBLE_DEVICES']=''
-sys.path.insert(0,'../../tools')
+sys.path.insert(0,'../../src')
 import torch,lm
 from transformers import AutoTokenizer
 from safetensors import safe_open

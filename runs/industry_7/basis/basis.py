@@ -21,7 +21,7 @@ def main():
     assert os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-') and ',' not in os.environ['CUDA_VISIBLE_DEVICES']
     import torch
     torch.cuda.set_per_process_memory_fraction(.45)
-    import lm
+    from sca import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     L = list(args.layers)

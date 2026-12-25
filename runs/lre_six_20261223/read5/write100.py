@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, '.')
 import torch
 from read5 import only_read as r
-import lm
+from sca import lm
 from read5.paired_score import score
 
 MODELS = {'llama-8b': 8, 'qwen3-8b': 13, 'glm4-9b': 15}

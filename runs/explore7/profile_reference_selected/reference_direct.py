@@ -84,12 +84,12 @@ def save(p,z):
 @torch.inference_mode()
 def run(m):
     assert os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-')
-    sys.path.insert(0,str(PROJECT/'tools')); import lm; assert hasattr(lm,'start')
+    sys.path.insert(0,str(PROJECT/'src')); from sca import lm; assert hasattr(lm,'start')
     torch.cuda.set_per_process_memory_fraction(.55)
     old,paths,z,targets,carriers=plan(m);k=widths(m);d=M[m]
     tok,model=lm.load(m,'float32');dev=model.device;enc=lambda x:tok.encode(x,add_special_tokens=False)
     pre=lm.start(tok);alone=lambda n:enc(pre+' '+n)
-    names=[x['name'] for x in load(PROJECT/'configs/pantheon_unique_names.json')]
+    names=[x['name'] for x in load(RUN.parent/'configs/pantheon_unique_names.json')]
     def reps(texts):
         out=[]
         for i in range(0,len(texts),64):

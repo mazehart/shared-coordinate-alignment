@@ -45,7 +45,7 @@ def main():
     args = parser.parse_args()
     os.environ['CUDA_VISIBLE_DEVICES'] = str(args.gpu)
     import torch
-    import lm
+    from sca import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     L = list(args.layers)

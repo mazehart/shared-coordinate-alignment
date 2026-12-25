@@ -2,7 +2,7 @@ from pathlib import Path
 src=Path('subspace_even_llama-8b_20261119_01/script.py').read_text()
 s=src[src.index('import argparse'):]
 s=s.replace("os.environ['CUDA_VISIBLE_DEVICES'] = str(args.gpu)","assert os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-') and chr(44) not in os.environ['CUDA_VISIBLE_DEVICES']")
-s=s.replace('    import lm','    torch.cuda.set_per_process_memory_fraction(.45)\n    import lm')
+s=s.replace('    from sca import lm','    torch.cuda.set_per_process_memory_fraction(.45)\n    from sca import lm')
 s=s.replace('range(0, len(names), 256)','range(0, len(names), 64)').replace('i + 256','i + 64')
 s=s.replace('    for i, p in enumerate(people):','''    assert len(L)==1
     import time
@@ -15,7 +15,7 @@ s='"""Industry using original attribute gradients. Only the selected block requi
 Path('basis.py').write_text(s)
 w=Path('name_write_six_20261223/llama-8b_5/run.py').read_text()
 w=w[w.index('import argparse'):]
-w=w.replace("    import lm","    torch.cuda.set_per_process_memory_fraction(.45)\n    import lm")
+w=w.replace("    from sca import lm","    torch.cuda.set_per_process_memory_fraction(.45)\n    from sca import lm")
 w=w.replace("    attrs = [a for a in li['attrs'] if a!='year']; assert len(attrs)==6","    attrs = ['industry']")
 w=w.replace('range(0, len(texts), 256)','range(0, len(texts), 64)').replace('i + 256','i + 64')
 w=w[:w.index("    if args.model=='llama-8b'")]+w[w.index('    for i, n in enumerate(people):'):]

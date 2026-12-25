@@ -1,10 +1,14 @@
 import unittest
 import numpy as np
-from common import widths, ba, proper_rotation, retention, deletion_rows
+from sca.metrics import ba, proper_rotation, retention, deletion_rows
+from pathlib import Path
+import csv
 
 class ControlsTest(unittest.TestCase):
     def test_widths(self):
-        w = widths()
+        with (Path(__file__).resolve().parents[1] / "parameters/selected_widths.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        w = {(r["model"], r["attribute"]): (int(r["k_selected"]),) for r in rows}
         self.assertEqual(len(w), 21)
         self.assertEqual(w['llama-8b', 'city'][0], 91)
         self.assertEqual(w['qwen3-8b', 'industry'][0], 100)

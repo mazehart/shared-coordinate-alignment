@@ -16,7 +16,7 @@ def score(mt, layer, template, names, delta, values, batch=8):
     Both official.py and read5/only_read.py set up src.functional on import.
     """
     from src import functional as F
-    from scoring import _forward
+    from sca.scoring import _forward
 
     model = mt.model
     if not 1 <= layer <= len(model.model.layers) or batch < 1:

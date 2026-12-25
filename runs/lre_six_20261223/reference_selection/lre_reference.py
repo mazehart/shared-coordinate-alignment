@@ -14,7 +14,8 @@ def stamp():
  return p.read_text().split()[21] if p.exists() else None
 started=stamp()
 import official as o
-import lm,torch
+from sca import lm
+import torch
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 torch.set_num_threads(12);torch.set_num_interop_threads(1)
 def load(p):return json.loads(p.read_text())

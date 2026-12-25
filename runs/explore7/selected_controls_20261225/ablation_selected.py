@@ -68,7 +68,7 @@ class Experiment:
     @torch.inference_mode()
     def run(self,folder):
         assert os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-'), 'Explicit GPU UUID required'
-        sys.path.insert(0,str(HERE.parents[2]/'tools'));import lm
+        sys.path.insert(0,str(HERE.parents[2]/'src'));from sca import lm
         assert hasattr(lm,'start'), lm.__file__
         torch.cuda.set_per_process_memory_fraction(float(os.environ.get('CAP','.50')))
         tok,model=lm.load(self.m,'float32');dev=model.device;d=self.d

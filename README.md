@@ -4,7 +4,9 @@ Research code and aggregate experimental results for **Shared Coordinates Betwee
 
 ## Organization
 
-- `tools/`: shared model loading and prompt utilities.
+- `src/sca/`: reusable coordinate operations, metrics, frozen-model scoring and model/prompt utilities.
+- `tests/`: CPU unit tests for core coordinate operations and metrics.
+- `scripts/`: reproducibility checks.
 - `parameters/`: fixed experimental settings and selected coordinate dimensions.
 - `runs/preprocessing/`: name inventory, factual answers and identifying-space layer scan.
 - `runs/subspace_even_llama-8b_20261119_01/`: reference sampling and attribute-gradient basis implementation.
@@ -17,9 +19,9 @@ Research code and aggregate experimental results for **Shared Coordinates Betwee
 
 ## Models and configuration
 
-Use the official checkpoints listed in `tools/models.py`:
+Use the official checkpoints listed in `src/sca/models.py`:
 ```sh
-export PYTHONPATH="$PWD/tools"
+export PYTHONPATH="$PWD/src"
 export SCA_MODEL_ROOT=/path/to/model-snapshots
 # Optional overrides: SCA_LLAMA_8B_PATH, SCA_QWEN3_8B_PATH, SCA_GLM4_9B_PATH,
 # SCA_OLMO_7B_PATH, SCA_QWEN27B_PATH
@@ -34,9 +36,8 @@ The implementation preserves the logical cache layout used for the experiments (
 
 Example CPU verification when the matching inputs are present:
 ```sh
-cd runs/explore7/selected_controls_20261225
-python -m unittest test_controls
-python reading_controls.py --check
+bash scripts/check.sh
+python runs/explore7/selected_controls_20261225/reading_controls.py --check
 ```
 
 Example GPU interference run (after supplying the matching inputs and setting CUDA_VISIBLE_DEVICES):

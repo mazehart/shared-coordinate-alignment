@@ -12,8 +12,8 @@ D=Path(__file__).resolve().parent
 R=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else D.parents[1]
 OLD=R/'lre_six_20261223'
 IND=R/'industry_7'
-sys.path.insert(0,str(R.parent/'tools'))
-from models import SUBJECTS
+sys.path.insert(0,str(R.parent/'src'))
+from sca.models import SUBJECTS
 LAYERS={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}
 
 def load(p):

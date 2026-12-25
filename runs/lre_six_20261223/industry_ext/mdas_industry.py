@@ -5,14 +5,14 @@ EXT=Path(__file__).resolve().parent
 ROOT=EXT.parent
 sys.path[:0]=[str(EXT),str(ROOT)]
 os.chdir(ROOT)
-sys.path[:0]=[str(ROOT/s) for s in ('upstream/ravel/scripts','upstream/ravel/src','upstream/pyvene','../../tools')]
+sys.path[:0]=[str(ROOT/s) for s in ('upstream/ravel/scripts','upstream/ravel/src','upstream/pyvene','../../src')]
 import torch,numpy as np,pyvene as pv,datasets
 from transformers import LlamaForCausalLM
 from utils.generate_ravel_instance import RAVELMetadata,gen_train_split,gen_entity_test_split
 from utils.metric_utils import compute_metrics,compute_disentangle_score
 from industry_train import train_intervention,LowRankRotatedSpaceIntervention
-from scoring import prompt_ids,get_states,score
-import lm
+from sca.scoring import prompt_ids,get_states,score
+from sca import lm
 datasets.disable_progress_bars()
 
 class ExplicitTokens:
@@ -137,7 +137,7 @@ def first_ids(tok,strings):
 
 @torch.no_grad()
 def evaluate(a,meta,tok,model,rotate,src,raw,states,full=False):
-    from scoring import _batches,_forward
+    from sca.scoring import _batches,_forward
     from torch.nn.utils.parametrize import cached
     results={};scores={};iso=collections.defaultdict(list);cause=collections.defaultdict(list)
     layer=meta['layer']

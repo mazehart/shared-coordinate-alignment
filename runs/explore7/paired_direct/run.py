@@ -1,5 +1,6 @@
 """Paired direct replacement at reading-selected k, no reset."""
 from pathlib import Path
+from sca.coordinates import replace as replace_coordinates
 import argparse,csv,json,os,torch
 D=Path(__file__).resolve().parent
 R=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else D.parents[1]
@@ -112,7 +113,7 @@ def emit(m,vals,groups,scores,dest=D):
 def run(m,requested,scores,groups):
     assert os.environ['CUDA_VISIBLE_DEVICES'].startswith('GPU-')
     torch.cuda.set_per_process_memory_fraction(.45)
-    import lm
+    from sca import lm
     tok, model = lm.load(m, 'float32')
     dev=model.device
     d=M[m]
@@ -167,7 +168,7 @@ def run(m,requested,scores,groups):
         x=h[:,pos[-1]].double()
         u=V[a,k]
         w=C[a,k][targets[begin:stop]]
-        h[:,pos[-1]]=(x+(w-(x-mu_last.double())@u)@u.T).to(h.dtype)
+        h[:,pos[-1]]=(replace_coordinates(x,mu_last.double(),u,w)).to(h.dtype)
         return (h,)+tuple(output[1:]) if isinstance(output,tuple) else h
     handle=model.model.layers[d-1].register_forward_hook(hook)
     def option_logps(ids,opts,pos,begin,stop):

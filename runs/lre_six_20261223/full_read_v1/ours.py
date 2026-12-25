@@ -4,8 +4,8 @@ import os,sys,json,time,torch,numpy as np,hashlib
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 assert os.environ['CUDA_VISIBLE_DEVICES']==''
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parents[2]/'tools'))
-from models import SUBJECTS
+sys.path.insert(0,str(here.parents[2]/'src'))
+from sca.models import SUBJECTS
 def save(file,d):
  tmp=file.with_suffix('.tmp')
  tmp.write_text(json.dumps(d,ensure_ascii=False))

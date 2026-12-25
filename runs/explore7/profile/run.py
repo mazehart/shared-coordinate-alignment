@@ -2,7 +2,7 @@
 import collections, json, os, random, sys
 from pathlib import Path
 import torch
-import lm
+from sca import lm
 
 ROOT = Path(__file__).resolve().parent
 RUN = ROOT.parents[1]

@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    import lm
+    from sca import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     names = [q['name'] for q in json.loads(Path(args.names_file).read_text())]

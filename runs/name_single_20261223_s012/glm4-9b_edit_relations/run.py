@@ -35,7 +35,7 @@ def main():
     args = parser.parse_args()
     assert os.environ["CUDA_VISIBLE_DEVICES"].startswith("GPU-")
     import torch
-    import lm
+    from sca import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     d, K = args.layer, args.k

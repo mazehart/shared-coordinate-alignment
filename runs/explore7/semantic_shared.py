@@ -1,9 +1,10 @@
 """Paired open answers and condition-blind assessment. Original versus selected-width direct replacement. Run via start.sh."""
 import csv, hashlib, json, random, sys, os, statistics
 from pathlib import Path
+from sca.coordinates import replace as replace_coordinates
 from collections import Counter,defaultdict
 import torch
-import lm
+from sca import lm
 
 ROOT=Path(__file__).resolve().parent
 SEED=int(os.environ.get('SCA_SEED','1'))
@@ -179,7 +180,7 @@ def decode(model,ids,layer,end,V,mu,targets,stops,limit=32):
         n=len(targets)
         assert x.shape[0]==2*n
         original=x[n:,end-1].double()
-        x[n:,end-1]=(original+(targets-(original-mu.double())@V)@V.T).to(x.dtype)
+        x[n:,end-1]=(replace_coordinates(original,mu.double(),V,targets)).to(x.dtype)
         return (x,)+out[1:] if isinstance(out,tuple) else x
     hook=model.model.layers[layer-1].register_forward_hook(edit)
     try: out=model.model(ids,use_cache=True)

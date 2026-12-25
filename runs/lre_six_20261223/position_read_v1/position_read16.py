@@ -5,8 +5,8 @@ os.environ.update(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='16',MKL_NUM_THREADS='
 import torch,numpy as np
 torch.set_num_threads(16); torch.set_num_interop_threads(1)
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
-sys.path.insert(0,str(Path.cwd().parents[1]/'tools'))
-from models import SUBJECTS
+sys.path.insert(0,str(Path.cwd().parents[1]/'src'))
+from sca.models import SUBJECTS
 m=sys.argv[1]
 W=runpy.run_path(sys.argv[2])['WORDINGS']
 D=Path('full_read_v1')

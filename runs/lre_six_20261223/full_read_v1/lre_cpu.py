@@ -4,7 +4,8 @@ from pathlib import Path
 os.environ['CUDA_VISIBLE_DEVICES']=''
 sys.path.insert(0,'.')
 import official as o
-import lm,torch
+from sca import lm
+import torch
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 from copy import deepcopy
 out=Path('full_read_v1')

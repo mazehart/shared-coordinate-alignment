@@ -4,8 +4,8 @@ import os,sys,json,time,torch,numpy as np
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 assert os.environ.get('CUDA_VISIBLE_DEVICES')==''
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parents[2]/'tools'))
-from models import SUBJECTS
+sys.path.insert(0,str(here.parents[2]/'src'))
+from sca.models import SUBJECTS
 m=sys.argv[1]
 meta=json.loads((here.parent/'inputs'/(m+'.json')).read_text())
 l=meta['layer']

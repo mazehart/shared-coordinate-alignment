@@ -3,7 +3,7 @@ import os,sys,importlib.util,inspect,random,time,json,hashlib
 from pathlib import Path
 import torch
 from torch.nn.attention import SDPBackend,sdpa_kernel
-sys.path[:0]=['.','upstream/relations','deps','../../tools']
+sys.path[:0]=['.','upstream/relations','deps','../../src']
 spec=importlib.util.spec_from_file_location("baukit","upstream/baukit/baukit/nethook.py")
 bk=importlib.util.module_from_spec(spec);sys.modules['baukit']=bk;spec.loader.exec_module(bk)
 from src import models,operators,editors,functional as F,data
@@ -127,7 +127,7 @@ def task(mt,m,a,trial,meta):
  tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(out));tmp.replace(dest)
  log('finished',m,a,trial)
 if __name__=='__main__' and sys.argv[1]!='check':
- import lm
+ from sca import lm
  m=sys.argv[1];trial=int(sys.argv[2])
  meta=json.loads(Path('inputs',m+'.json').read_text())
  assert meta['layer']=={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}[m]
