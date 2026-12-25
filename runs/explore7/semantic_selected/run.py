@@ -6,7 +6,7 @@ import torch
 import lm
 
 ROOT=Path(__file__).resolve().parent
-RUN=ROOT.parents[1]
+RUN=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else ROOT.parents[1]
 MODELS={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}
 JUDGE='olmo-7b'
 QUESTIONS={
@@ -53,7 +53,7 @@ def assign(original,values):
     assert Counter(out.values())==Counter(slots)
     return [out[i] for i in range(len(original))]
 def widths(m):
-    with (ROOT/'sca_k.csv').open() as f:
+    with (ROOT.parents[2]/'parameters/selected_widths.csv').open() as f:
         rows=[r for r in csv.DictReader(f) if r['model']==m]
     k={}
     for a in QUESTIONS:
@@ -123,7 +123,7 @@ def check():
 def coordinates(m,folder,values,tok,model):
     d=MODELS[m]
     ks=widths(m)
-    names_all=[q['name'] for q in load(Path.home()/'projects/persona_check/configs/pantheon_unique_names.json')]
+    names_all=[q['name'] for q in load(RUN.parent/'configs/pantheon_unique_names.json')]
     dev=model.device
     start = len(tok(lm.start(tok), add_special_tokens=False)['input_ids'])
     alone_ids = lambda n: tok(lm.start(tok) + ' ' + n, add_special_tokens=False)['input_ids']
@@ -194,7 +194,7 @@ def decode(model,ids,layer,end,V,mu,targets,stops,limit=32):
     return seq
 
 def fingerprint():
-    return hashlib.sha256(Path(__file__).read_bytes()+(ROOT/"sca_k.csv").read_bytes()).hexdigest()
+    return hashlib.sha256(Path(__file__).read_bytes()+(ROOT.parents[2]/"parameters/selected_widths.csv").read_bytes()).hexdigest()
 
 @torch.no_grad()
 def generate(m):

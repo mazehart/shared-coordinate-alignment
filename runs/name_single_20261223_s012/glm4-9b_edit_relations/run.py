@@ -1,5 +1,5 @@
 """Which attributes does putting in one value bring along? Every value of every attribute, one at a time, put into the
-average person (2026-11-20; the user: "做吧，也是之前随机的100个人"): the edit counterpart of the deletion table.
+average person : the edit counterpart of the deletion table.
 
 As edit_concept.py with one value at a time over all seven attributes, at one setting: layer 8 (every attribute is still
 to be read there; domain is read first, at 8-11) and k = 20 directions (where the one-attribute edit reached its

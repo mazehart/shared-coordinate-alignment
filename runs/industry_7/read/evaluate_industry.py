@@ -14,7 +14,7 @@ assert os.environ.get('CUDA_VISIBLE_DEVICES')==''
 import numpy as np
 
 D=Path(__file__).resolve().parent
-R=D.parents[1]
+R=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else D.parents[1]
 OLD=R/'lre_six_20261223'
 models=('llama-8b','qwen3-8b','glm4-9b')
 m,stage=sys.argv[1:3]

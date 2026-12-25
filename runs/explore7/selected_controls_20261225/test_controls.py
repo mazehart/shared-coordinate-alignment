@@ -21,6 +21,6 @@ class ControlsTest(unittest.TestCase):
         self.assertAlmostEqual(retention(x, x * .3 + np.array([7., 2., 1.])), .3)
         self.assertAlmostEqual(retention(x, np.ones_like(x)), 0)
     def test_matched_deletion_rows(self):
-        self.assertEqual(deletion_rows('country', 55, 8), [('none', None, 0), ('country', 8, 55), ('random', 8, 55), ('variance', 8, 55)])
+        self.assertEqual(deletion_rows('country', 55, 8), [('none', None, 0), ('country', 8, 55), ('random', 8, 55)])
 
 if __name__ == '__main__': unittest.main()

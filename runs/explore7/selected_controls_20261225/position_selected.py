@@ -17,7 +17,7 @@ def main():
             H,C,y,v=R.candidate(a,0);validate_aligned(R,a,0,H,C,y,v,R.w[m,a][0]);assert 'end' in W[a]
         print(m,'position cache and templates passed');return
     from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
-    sys.path.insert(0,str(args.runs.resolve().parent/'tools'));from models import SUBJECTS
+    sys.path.insert(0,str(HERE.parents[2]/'tools'));from models import SUBJECTS
     path=SUBJECTS[m];tok=AutoTokenizer.from_pretrained(path,local_files_only=True)
     cfg=AutoConfig.from_pretrained(path,local_files_only=True);cfg.num_hidden_layers=d
     if getattr(cfg,'layer_types',None):cfg.layer_types=cfg.layer_types[:d]

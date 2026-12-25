@@ -6,9 +6,7 @@ name_span   token ids of a rendered prompt and the indices of the tokens that ov
 stops       the token ids that end a reply (the tokenizer's eos and the model's own end-of-turn tokens).
 middle      the middle layer used throughout: a quarter of the depth (layer 8 of 32, 9 of 36, 16 of 64); middle_of
             gives it from the model folder without loading the model.
-base_run    the run folder of a model's base data (configs/base_runs.json): Pantheon name states, own answers, TIPI.
-name_norms  the 5th and 95th percentiles of the input-embedding norms of the model's Pantheon name tokens: the range
-            an edited key's tokens are kept in."""
+"""
 import json
 from pathlib import Path
 
@@ -43,7 +41,7 @@ def load(model, dtype='bfloat16'):
 
 def start(tok):
     """What stands before a name put in alone: the begin-of-text token, or, for a model without one (Qwen3, GLM-4), one
-    line break as an empty slot, so the name is not at position 0 (2026-11-17, the user: "你在前面补一个空位就可以")."""
+    line break as an empty slot, so the name is not at position 0."""
     return tok.bos_token or '\n'
 
 
@@ -79,25 +77,3 @@ def middle(config):
 def middle_of(model):
     config = json.loads((Path(path_of(model)) / 'config.json').read_text())
     return round(config.get('text_config', config)['num_hidden_layers'] / 4)
-
-
-def name_norms(model):
-    import numpy as np
-    from safetensors import safe_open
-    from transformers import AutoTokenizer
-    folder = Path(path_of(model))
-    tok = AutoTokenizer.from_pretrained(folder, local_files_only=True)
-    ids = sorted({i for p in json.loads((ROOT / 'data/pantheon_v1/people.json').read_text())
-                  for i in tok.encode(' ' + p['name'], add_special_tokens=False)})
-    index = json.loads((folder / 'model.safetensors.index.json').read_text())['weight_map']
-    name = next(k for k in index if k.endswith('embed_tokens.weight'))
-    with safe_open(str(folder / index[name]), framework='pt') as f:
-        table = f.get_slice(name)
-        norms = np.array([float(table[i:i + 1].float().norm()) for i in ids])
-    return float(np.percentile(norms, 5)), float(np.percentile(norms, 95))
-
-
-def base_run(model, kind):
-    """Run folder of a model's base data: kind is 'states', 'believed' or 'tipi'."""
-    runs = json.loads((ROOT / 'configs/base_runs.json').read_text())
-    return ROOT / runs[model][kind]

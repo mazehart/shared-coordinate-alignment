@@ -1,4 +1,4 @@
-# The repository is code-only. Explicitly tracked selected-width CSVs are the exception.
+# Track source, reviewed aggregate results and experiment parameters only.
 *.csv
 !runs/explore7/*/sca_k.csv
 *.json
@@ -35,7 +35,12 @@ ravel_env/
 .env.*
 configs/
 data/
-results/
+/results/*
+!/results/*.csv
+!/parameters/*.csv
+!/parameters/experiment.json
 models/
 upstream/
 .lake/
+
+!/results/README.md

@@ -4,14 +4,14 @@ from pathlib import Path
 from collections import defaultdict
 import torch
 ROOT=Path(__file__).resolve().parent
-RUN=ROOT.parents[1]
-PROJECT=Path.home()/'projects/persona_check'
+RUN=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else ROOT.parents[1]
+PROJECT=ROOT.parents[2]
 M={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}
 A=['gender','country','continent','occupation','domain','city','industry']
 N=100
 def load(p):return json.loads(p.read_text())
 def widths(m):
-    rows=list(csv.DictReader((ROOT/'sca_k.csv').open()))
+    rows=list(csv.DictReader((ROOT.parents[2]/'parameters/selected_widths.csv').open()))
     w={}
     for a in A:
         r=[x for x in rows if x['model']==m and x['attribute']==a];assert len(r)==3

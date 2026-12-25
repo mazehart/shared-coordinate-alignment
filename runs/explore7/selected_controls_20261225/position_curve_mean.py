@@ -1,6 +1,6 @@
 """Does the model use the same identifying part when the name stands at different places in the question? Step one's
 per-layer ablation, the mean kept, under three wordings of each question that put the name first, in the middle, and at
-the end (2026-11-20; the user: "不同的问法的名字得放在不同的位置"; "换3种问法").
+the end .
 
 As layer_curve_mean.py (split of each layer 1..31 from all names alone, random directions seed = layer, the same 100
 names drawn with seed 0, x -> x - (x - mu) M M^T at every token of the name). One change: the wording, three per

@@ -36,7 +36,7 @@ class Experiment:
         for a in SIX:
             for s,z in enumerate(self.draws):
                 h=z['logp'][a];base=h[:,0].numpy()
-                old20.append([retention(base,h[:,z['rows'].index((r,self.d,20))].numpy()) for r in (a,'random','variance')])
+                old20.append([retention(base,h[:,z['rows'].index((r,self.d,20))].numpy()) for r in (a,'random')])
         print('fixed20 mean',list(map(st.mean,zip(*old20))),flush=True)
     def existing(self,a,s):
         z=self.draws[s]; idx=[z['rows'].index(r) for r in self.rows[a]]
@@ -50,7 +50,7 @@ class Experiment:
         for n in self.draws[s]['names']:
             p=self.checkpoint(folder,a,n);z=torch.load(p,map_location='cpu',weights_only=True)
             assert z['name']==n and z['model']==self.m and z['rows']==self.rows[a] and z['values']==self.li['attrs'][a]['values']
-            assert z['logp'].shape==(4,len(z['values'])) and torch.isfinite(z['logp']).all();rows.append(z['logp'])
+            assert z['logp'].shape==(3,len(z['values'])) and torch.isfinite(z['logp']).all();rows.append(z['logp'])
         return torch.stack(rows).double()
     def report(self,folder):
         rows=[]
@@ -60,15 +60,15 @@ class Experiment:
                 # For recalculated rows, compare untouched original scores separately.
                 err=abs(base-z['logp'][a][:,0].numpy()).max()
                 assert err<.15,(self.m,a,s,err)
-                rows.append(dict(model=self.m,attribute=a,seed=s,k=self.k[a],n=len(h),attribute_R=retention(base,h[:,1]),random_R=retention(base,h[:,2]),variance_R=retention(base,h[:,3]),cache_reused=self.cached[a],baseline_max_abs=float(err)))
+                rows.append(dict(model=self.m,attribute=a,seed=s,k=self.k[a],n=len(h),attribute_R=retention(base,h[:,1]),random_R=retention(base,h[:,2]),cache_reused=self.cached[a],baseline_max_abs=float(err)))
         p=folder/'retention_selected.csv';p.parent.mkdir(parents=True,exist_ok=True)
         with p.open('x',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-        print('selected mean',*[st.mean(r[q] for r in rows) for q in ('attribute_R','random_R','variance_R')])
+        print('selected mean',*[st.mean(r[q] for r in rows) for q in ('attribute_R','random_R')])
 
     @torch.inference_mode()
     def run(self,folder):
         assert os.environ.get('CUDA_VISIBLE_DEVICES','').startswith('GPU-'), 'Explicit GPU UUID required'
-        sys.path.insert(0,str(Path.home()/'projects/persona_check/tools'));import lm
+        sys.path.insert(0,str(HERE.parents[2]/'tools'));import lm
         assert hasattr(lm,'start'), lm.__file__
         torch.cuda.set_per_process_memory_fraction(float(os.environ.get('CAP','.50')))
         tok,model=lm.load(self.m,'float32');dev=model.device;d=self.d
@@ -84,7 +84,7 @@ class Experiment:
         X=torch.cat(S);ev,vec=torch.linalg.eigh(torch.cov(X.double().T));pin=ev.clamp(min=0)<1e-3*ev.max();Q=vec[:,~pin].float()
         assert Q.shape[1]>=200
         last=X.mean(0);early=(early_sum/max(early_n,1)).float()
-        gen=torch.Generator(device='cpu').manual_seed(d);rnd=Q@torch.linalg.qr(torch.randn(Q.shape[1],200,generator=gen,dtype=torch.float64))[0].float().to(dev);var=vec.flip(1).float();del X,S,ev,vec,Q
+        gen=torch.Generator(device='cpu').manual_seed(d);rnd=Q@torch.linalg.qr(torch.randn(Q.shape[1],200,generator=gen,dtype=torch.float64))[0].float().to(dev);del X,S,ev,vec,Q
         active=None
         def hook(module,inputs,output):
             if active is None:return output
@@ -98,13 +98,13 @@ class Experiment:
         def score(ids,pos,mats,opts):
             nonlocal active
             active=pos,mats
-            try:out=model.model(torch.tensor([ids]*4,device=dev),use_cache=True)
+            try:out=model.model(torch.tensor([ids]*3,device=dev),use_cache=True)
             finally:active=None
             cache=out.past_key_values;first=model.lm_head(out.last_hidden_state[:,-1]).log_softmax(-1);res=[]
             for t in opts:
                 lp=first[:,t[0]].clone()
                 if len(t)>1:
-                    o=model.model(torch.tensor([t[:-1]]*4,device=dev),past_key_values=cache,use_cache=True)
+                    o=model.model(torch.tensor([t[:-1]]*3,device=dev),past_key_values=cache,use_cache=True)
                     lp+=model.lm_head(o.last_hidden_state).log_softmax(-1)[:,torch.arange(len(t)-1,device=dev),torch.tensor(t[1:],device=dev)].sum(1);cache.crop(-(len(t)-1))
                 res.append(lp.cpu())
             return torch.stack(res,dim=1)
@@ -113,18 +113,18 @@ class Experiment:
                 if self.cached[a]:continue
                 k=self.k[a];spec=self.li['attrs'][a];vals=spec['values'];opts=[enc(' '+v) for v in vals];assert all(opts)
                 basis=torch.load(self.basis/f'{a}.pt',weights_only=True,map_location='cpu')['dirs'][d].double();attr=torch.linalg.qr(basis)[0][:,:k].float().to(dev)
-                mats=(attr,rnd[:,:k],var[:,:k]);assert all(M.shape[1]==k for M in mats)
+                mats=(attr,rnd[:,:k]);assert all(M.shape[1]==k for M in mats)
                 for i,n in enumerate(dict.fromkeys(self.names)):
                     p=self.checkpoint(folder,a,n);p.parent.mkdir(parents=True,exist_ok=True)
                     if p.exists():
                         z=torch.load(p,map_location='cpu',weights_only=True);assert z['name']==n and z['model']==self.m and z['rows']==self.rows[a] and z['values']==vals and torch.isfinite(z['logp']).all();continue
                     base=alone(n);ids=enc(prefix+' '+n+f"\nQ: {spec['wording']} {spec['how']}\nA:");assert ids[:len(base)]==base
-                    pos=list(range(start,len(base)));h=score(ids,pos,mats,opts);assert torch.isfinite(h).all() and h.shape==(4,len(vals))
+                    pos=list(range(start,len(base)));h=score(ids,pos,mats,opts);assert torch.isfinite(h).all() and h.shape==(3,len(vals))
                     if i==0:
                         # Cached full-option scoring must match a direct forward, with and without deletion.
                         for j,t in enumerate(opts[:6]):
                             active=pos,mats
-                            try:out=model.model(torch.tensor([ids+t]*4,device=dev),use_cache=False).last_hidden_state[:,len(ids)-1:len(ids)-1+len(t)]
+                            try:out=model.model(torch.tensor([ids+t]*3,device=dev),use_cache=False).last_hidden_state[:,len(ids)-1:len(ids)-1+len(t)]
                             finally:active=None
                             exact=model.lm_head(out).log_softmax(-1)[:,torch.arange(len(t),device=dev),torch.tensor(t,device=dev)].sum(1).cpu()
                             assert (h[:,j]-exact).abs().max()<.1,(a,j,h[:,j],exact)

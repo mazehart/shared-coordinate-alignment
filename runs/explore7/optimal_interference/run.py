@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,csv,json,os,torch
 D=Path(__file__).resolve().parent
-R=D.parents[1]
+R=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else D.parents[1]
 M={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}
 A=['country','city','continent','occupation','domain','gender']
 I='industry'
@@ -32,7 +32,7 @@ def packet(m,k,six=False):
 import numpy as np,sys,datetime
 attrs=A+[I]
 def ks(m):
-    rows=list(csv.DictReader((D/'sca_k.csv').open()))
+    rows=list(csv.DictReader((D.parents[2]/'parameters/selected_widths.csv').open()))
     assert len(rows)==63
     t={a:[int(r['k_selected']) for r in rows if r['attribute']==a and r['model']==m] for a in attrs}
     assert all(len(v)==3 and len(set(v))==1 for v in t.values())
@@ -87,7 +87,7 @@ def run(m):
     tok, model = lm.load(m, 'float32')
     dev=model.device
     d=M[m]
-    names_all=[v['name'] for v in load(Path.home()/'projects/persona_check/configs/pantheon_unique_names.json')]
+    names_all=[v['name'] for v in load(R.parent/'configs/pantheon_unique_names.json')]
     start = len(tok(lm.start(tok), add_special_tokens=False)['input_ids'])
     alone_ids = lambda n: tok(lm.start(tok) + ' ' + n, add_special_tokens=False)['input_ids']
 

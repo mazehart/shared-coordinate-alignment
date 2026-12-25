@@ -1,0 +1,69 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "reference_names": 3000,
+  "heldout_per_draw": 100,
+  "models": {
+    "llama-8b": 8,
+    "qwen3-8b": 13,
+    "glm4-9b": 15
+  },
+  "attributes": [
+    "country",
+    "city",
+    "continent",
+    "occupation",
+    "industry",
+    "domain",
+    "gender"
+  ],
+  "k_search": [
+    20,
+    100
+  ],
+  "ravel": {
+    "rank": 512,
+    "epochs": 3,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "seed": 0,
+    "max_target": 20000,
+    "max_preservation": 5000
+  },
+  "gfr": {
+    "rank": 512,
+    "train": 2400,
+    "validation": 600,
+    "seed": 42
+  },
+  "lre": {
+    "demonstrations": 5,
+    "seeds": [
+      123456,
+      123457,
+      123458
+    ]
+  },
+  "coordinate_controls": {
+    "permutations": 100,
+    "rotations": 100
+  },
+  "indirect": {
+    "questions_per_attribute": 3,
+    "attributes": [
+      "city",
+      "country",
+      "occupation"
+    ],
+    "judge": "Qwen/Qwen3.6-27B",
+    "thinking": false
+  },
+  "role": {
+    "provider_pool_per_draw": 100,
+    "blank_reference_names": 3000,
+    "attributes": 7
+  }
+}

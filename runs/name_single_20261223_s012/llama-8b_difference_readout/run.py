@@ -1,6 +1,5 @@
 """Read the deletion the way it acts: does removing one attribute's directions remove the differences between people in
-that attribute's answer, and keep them in the others? (2026-11-20; the user: "这个看起来更符合审美，因为没有挑选的步骤";
-"可以，写脚本吧".)
+that attribute's answer, and keep them in the others?
 
 The deletion takes away the differences between people along V and keeps what every name shares; so the reading is the
 same thing in the answer. For a person and an attribute, the score of each option v is the one step two's subspaces were

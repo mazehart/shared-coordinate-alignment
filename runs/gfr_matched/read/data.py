@@ -9,7 +9,7 @@ import torch
 from safetensors import safe_open
 from transformers import AutoTokenizer
 D=Path(__file__).resolve().parent
-R=D.parents[1]
+R=Path(os.environ['SCA_PROJECT_ROOT']).expanduser()/'runs' if os.environ.get('SCA_PROJECT_ROOT') else D.parents[1]
 OLD=R/'lre_six_20261223'
 IND=R/'industry_7'
 sys.path.insert(0,str(R.parent/'tools'))

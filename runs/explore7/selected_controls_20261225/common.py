@@ -48,7 +48,7 @@ def retention(base,edited):
     return float((x*y).sum()/den)
 
 def deletion_rows(a,k,d):
-    return [('none',None,0),(a,d,k),('random',d,k),('variance',d,k)]
+    return [('none',None,0),(a,d,k),('random',d,k)]
 
 class Reading:
     def __init__(self,runroot,m):

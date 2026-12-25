@@ -1,29 +1,47 @@
 # Shared Coordinate Alignment (SCA)
 
-Private research-code snapshot for **Shared Coordinates Between Names and Attribute Concepts in Language Models**.
+Research code and aggregate experimental results for **Shared Coordinates Between Names and Attribute Concepts in Language Models**. This private development repository contains the experiment implementations only; the manuscript and its typesetting/figure-production files are intentionally excluded.
 
-This repository is intentionally separated from the multi-paper name_structure workspace. It includes the SCA experiment implementations, selected-width runtime parameters, and paper figure/table generation scripts. The original research workspace is unchanged. Manuscript, raw answer/name records, model weights, hidden-state tensors, logs, checkpoints, old manuscript versions, third-party checkouts and credentials are not tracked.
+## Organization
 
-## Entry points
-| Paper component | Source |
-| --- | --- |
-| Attribute basis and gradient construction | runs/subspace_even_llama-8b_20261119_01/ |
-| Matched reading and selected widths | runs/lre_six_20261223/full_read_v1/, reference_selection/, probe/ |
-| GFR reading baseline | runs/gfr_matched/read/ |
-| LRE and RAVEL/MDAS writing baselines | runs/lre_six_20261223/read5/, mdas512.py, industry_ext/ |
-| Industry attribute | runs/industry_7/ |
-| Direct SCA replacement and matched writing | runs/explore7/selected_direct/, paired_direct/ |
-| Direction removal, rotations, prompt position | runs/explore7/selected_controls_20261225/ |
-| Interference (three draws) | runs/explore7/optimal_interference/, interference_rep1/, interference_rep2/ |
-| Indirect QA (three draws) and judging | runs/explore7/semantic_selected/, semantic_rep1/, semantic_rep2/, semantic_qwen27b/ |
-| Role composition (three draws) | runs/explore7/profile_reference_selected/, role_rep1/, role_rep2/ |
-| Manuscript table and figure generation | paper-tools/ |
+- `tools/`: shared model loading and prompt utilities.
+- `parameters/`: fixed experimental settings and selected coordinate dimensions.
+- `runs/preprocessing/`: name inventory, factual answers and identifying-space layer scan.
+- `runs/subspace_even_llama-8b_20261119_01/`: reference sampling and attribute-gradient basis implementation.
+- `runs/lre_six_20261223/`: matched reading, LRE and RAVEL/MDAS baselines, and the industry extension.
+- `runs/gfr_matched/read/`: GFR reading baseline.
+- `runs/industry_7/`: industry attribute preparation, basis and reading.
+- `runs/explore7/`: direct replacement, attribute removal, rotation, position, interference, indirect QA and role construction. Repeated draws share implementations; separate small launchers preserve each draw's output directory.
+- `results/`: aggregate, per-draw or model/attribute-level results. Empty RAVEL cells are unfinished as of the snapshot; no missing scores have been filled in.
+- `docs/upstream.md`: upstream source versions.
 
-## Runtime and data
-This is a code-only snapshot of experiments developed on a Linux GPU server. It is **not** an out-of-the-box reproducibility release: several entry points still expect the original run/cache layout, including the frozen inputs, reference-name lists, hidden-state caches, matched writing trials, and paper tables. Those files must be supplied separately by the authorized research team. For the selected-controls and paper-tools entry points, the full experimental sca_k.csv also includes previously measured reading scores and is therefore not included here; use the original full file locally. Other experiment directories include only the selected widths. Never fabricate the missing results.
+## Models and configuration
 
-Set PYTHONPATH to the repository's tools directory. Model locations use SCA_MODEL_ROOT (default ~/models), and individual Llama/judge paths can be overridden with PERSONA_MODEL/PERSONA_JUDGE. Some scripts retain the original workspace logical layout under ~/projects/persona_check. Use your own authorized local data paths. Set CUDA_VISIBLE_DEVICES to an available GPU UUID; do not run old scripts on an occupied GPU. Legacy RAVEL queue protection can be enabled by setting SCA_LEGACY_QUEUE_GPU to the relevant local UUID.
+Use the official checkpoints listed in `tools/models.py`:
+```sh
+export PYTHONPATH="$PWD/tools"
+export SCA_MODEL_ROOT=/path/to/model-snapshots
+# Optional overrides: SCA_LLAMA_8B_PATH, SCA_QWEN3_8B_PATH, SCA_GLM4_9B_PATH,
+# SCA_OLMO_7B_PATH, SCA_QWEN27B_PATH
+# Set CUDA_VISIBLE_DEVICES to a single GPU UUID assigned to this experiment.
+```
 
-Primary dependencies are Python, PyTorch, Transformers, NumPy, SciPy, scikit-learn, datasets, pyvene and Matplotlib. See docs/upstream.md for the recorded upstream commits. Do not execute training until the inputs and GPU allocation have been checked.
+The loader uses local snapshots and does not download weights automatically. Obtain checkpoints from the official Hugging Face repositories and comply with their respective access terms. The optional SCA_PROJECT_ROOT points selected evaluation scripts to an existing research data root; it is not a remote server address.
 
-Snapshot: 2026-12-25. Experiment sources are preserved; only machine-specific model and card selectors were generalized in this copy. Validation here is syntax-level, not a complete training rerun.
+## Reproduction
+
+The implementation preserves the logical cache layout used for the experiments (including `runs/lre_six_20261223` and `runs/explore7`). To run the existing cached-data pipeline, populate that layout with the authorized inventory, reference and held-out lists, full score caches, basis tensors, matched writing trials, and frozen QA responses. These raw artifacts and model weights are intentionally not included here. Several preparation and baseline entry points rely on the original cache layout; this repository is a curated development snapshot, not yet a turnkey independent replication package. Read `docs/upstream.md` before setting up the third-party baselines. requirements.txt records the verified core server versions and remaining package dependencies; baseline-specific upstream versions are listed separately. Python 3.13.5 was used on the training server.
+
+Example CPU verification when the matching inputs are present:
+```sh
+cd runs/explore7/selected_controls_20261225
+python -m unittest test_controls
+python reading_controls.py --check
+```
+
+Example GPU interference run (after supplying the matching inputs and setting CUDA_VISIBLE_DEVICES):
+```sh
+python runs/explore7/interference_rep1/run.py llama-8b
+```
+
+The first seed uses its original verified implementation. Indirect QA generation and final Qwen3.6-27B judging are separated; the latter reads frozen paired answers. See results/README.md for result definitions. No full training rerun is performed during repository cleanup.
