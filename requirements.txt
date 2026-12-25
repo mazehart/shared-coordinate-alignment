@@ -9,3 +9,7 @@ huggingface-hub
 tensorboard
 typing-inspect
 tqdm
+dataclasses-json==0.6.7
+einops==0.8.2
+h5py
+matplotlib

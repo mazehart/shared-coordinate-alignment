@@ -1,11 +1,13 @@
 """Fixed-block driver for evandez/relations@1b9ec3c."""
+# Upstream: evandez/relations@1b9ec3c (MIT) and davidbau/baukit@9d51abd nethook (MIT), vendored in third_party/.
 from common.paths import artifact
 import os,sys,importlib.util,inspect,random,time,json,hashlib
 from pathlib import Path
 import torch
 from torch.nn.attention import SDPBackend,sdpa_kernel
-sys.path[:0]=[str(artifact('lre_six_20261223')/d) for d in ('upstream/relations','deps')]
-spec=importlib.util.spec_from_file_location("baukit",str(artifact('lre_six_20261223/upstream/baukit/baukit/nethook.py')))
+from common.paths import THIRD_PARTY
+sys.path[:0]=[str(THIRD_PARTY/'relations')]
+spec=importlib.util.spec_from_file_location("baukit",str(THIRD_PARTY/'baukit/baukit/nethook.py'))
 bk=importlib.util.module_from_spec(spec);sys.modules['baukit']=bk;spec.loader.exec_module(bk)
 from src import models,operators,editors,functional as F,data
 from dataclasses import replace

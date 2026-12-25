@@ -1,5 +1,11 @@
 # Third-party code
 
+The vendored upstream code under [third_party/](third_party/README.md) keeps its original licenses
+(RAVEL and relations: MIT; pyvene: Apache 2.0; baukit: MIT). The license files sit next to each copy.
+The noncommercial terms in [LICENSE.md](LICENSE.md) do not restrict any third-party code.
+
+## Adapted file
+
 `baselines/ravel/industry_training.py` is adapted from `scripts/train_intervention.py` in
 [RAVEL](https://github.com/explanare/ravel). The original code remains under the MIT License below;
 the noncommercial terms in [LICENSE.md](LICENSE.md) do not restrict it.

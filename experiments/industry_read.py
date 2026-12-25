@@ -1,7 +1,7 @@
 """Add the industry row with the same protocol as the six factual tasks.
 CPU only.
 """
-from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import THIRD_PARTY, artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import ast
 import csv
 import json
@@ -95,7 +95,7 @@ def probe():
     from sklearn.linear_model import SGDClassifier
     import sklearn
     assert sklearn.__version__=='1.4.2'
-    source=OLD/'upstream/ravel/src/methods/linear_adversarial_probe.py'
+    source=THIRD_PARTY/'ravel/src/methods/linear_adversarial_probe.py'
     factory,=[x for x in ast.parse(source.read_text()).body if isinstance(x,ast.FunctionDef) and x.name=='init_sgd_classifier']
     env={'SGDClassifier':SGDClassifier}
     exec(compile(ast.Module(body=[factory],type_ignores=[]),str(source),'exec'),env)

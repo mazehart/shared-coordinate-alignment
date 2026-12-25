@@ -1,4 +1,5 @@
 """Fixed-layer project adapter for the unmodified GFR per-relation probe."""
+# Upstream: https://github.com/shauli-ravfogel/geometric-recall-neurips @ 7011b785877e855ed9d1b63c0ce10be1b7ae2038 (probe package).
 from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from baselines.gfr.data import D,prepare,save,LAYERS,load
 import sys

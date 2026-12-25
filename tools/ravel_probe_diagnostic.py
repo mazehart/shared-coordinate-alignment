@@ -1,12 +1,12 @@
 """Execute the original unprojected RAVEL readout; no RLACE intervention."""
-from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import THIRD_PARTY, artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import ast,json,csv,sys,time,hashlib
 from pathlib import Path
 import numpy as np,sklearn
 from sklearn.linear_model import SGDClassifier
 assert sklearn.__version__=='1.4.2'
 here=artifact('lre_six_20261223/probe')
-source=here.parent/'upstream/ravel/src/methods/linear_adversarial_probe.py'
+source=THIRD_PARTY/'ravel/src/methods/linear_adversarial_probe.py'
 # The published method module imports torch for adversarial erasure, not used
 # in this classifier. Execute its actual classifier factory verbatim.
 factory,=[node for node in ast.parse(source.read_text()).body if isinstance(node,ast.FunctionDef) and node.name=='init_sgd_classifier']

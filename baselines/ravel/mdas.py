@@ -1,10 +1,12 @@
 """Adapter for original RAVEL MDAS on the six fixed-name tasks."""
+# Upstream: explanare/ravel@e421fc9 (MIT) with stanfordnlp/pyvene@d29f959 (Apache 2.0), vendored in third_party/.
 from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import sys,os,json,random,hashlib,types,collections
 from pathlib import Path
 ROOT=artifact('lre_six_20261223')
 os.chdir(ROOT)
-sys.path[:0]=[str(ROOT/s) for s in ('upstream/ravel/scripts','upstream/ravel/src','upstream/pyvene')]
+from common.paths import THIRD_PARTY
+sys.path[:0]=[str(THIRD_PARTY/s) for s in ('ravel/scripts','ravel/src','pyvene')]
 import torch,numpy as np,pyvene as pv,datasets
 from transformers import LlamaForCausalLM
 from utils.generate_ravel_instance import RAVELMetadata,gen_train_split,gen_entity_test_split

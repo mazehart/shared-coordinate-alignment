@@ -1,4 +1,5 @@
 """Read the existing name-state cache and get target rows without running the LM."""
+# Upstream: https://github.com/shauli-ravfogel/geometric-recall-neurips @ 7011b785877e855ed9d1b63c0ce10be1b7ae2038 (probe package).
 from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os
 os.environ['CUDA_VISIBLE_DEVICES']=''
