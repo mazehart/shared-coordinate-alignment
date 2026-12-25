@@ -1,5 +1,5 @@
 """Generate the model’s own factual answers under the two original question wordings."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -28,7 +28,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     tok.padding_side = 'left'
     dev = model.device

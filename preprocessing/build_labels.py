@@ -1,4 +1,4 @@
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import json, csv, statistics
 from pathlib import Path
 from collections import Counter,defaultdict

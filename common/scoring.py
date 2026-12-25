@@ -1,4 +1,4 @@
-"""Frozen-model scoring, same token boundaries and candidate strings as edit_relations.py.
+"""Frozen-model scoring with fixed token boundaries and candidate strings.
 
 layer is the one-based block index. delta is added to the last name position
 of each unmodified prompt, once. Equal-length batches require no padding.

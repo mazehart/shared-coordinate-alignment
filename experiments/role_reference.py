@@ -1,5 +1,5 @@
 """Joint direct SCA replacement at frozen k*, using exactly the archived 100 pairs."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import csv,json,os,sys,math,statistics as st
 from pathlib import Path
 from collections import defaultdict
@@ -85,7 +85,7 @@ def save(p,z):
 @torch.inference_mode()
 def run(m):
     assert single_gpu_visible()
-    from sca import lm; assert hasattr(lm,'start')
+    from common import lm; assert hasattr(lm,'start')
     torch.cuda.set_per_process_memory_fraction(.55)
     old,paths,z,targets,carriers=plan(m);k=widths(m);d=M[m]
     tok,model=lm.load(m,'float32');dev=model.device;enc=lambda x:tok.encode(x,add_special_tokens=False)

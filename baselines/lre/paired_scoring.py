@@ -1,8 +1,8 @@
 """Full-string target scoring for the read5 LRE intervention.
 
-Run from lre_six_20261223 with python -B read5/paired_score.py for the CPU test.
+Run `python run.py paired-scoring` for the CPU test.
 """
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from collections import defaultdict
 from pathlib import Path
 import sys
@@ -17,7 +17,7 @@ def score(mt, layer, template, names, delta, values, batch=8):
     Both official.py and read5/only_read.py set up src.functional on import.
     """
     from src import functional as F
-    from sca.scoring import _forward
+    from common.scoring import _forward
 
     model = mt.model
     if not 1 <= layer <= len(model.model.layers) or batch < 1:

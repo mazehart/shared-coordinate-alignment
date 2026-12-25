@@ -1,5 +1,5 @@
 """Read the existing name-state cache and get target rows without running the LM."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os
 os.environ['CUDA_VISIBLE_DEVICES']=''
 import json,sys
@@ -14,7 +14,7 @@ R=RUNS
 OLD=R/'lre_six_20261223'
 IND=R/'industry_7'
 
-from sca.models import SUBJECTS
+from common.models import SUBJECTS
 LAYERS={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}
 
 def load(p):

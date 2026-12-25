@@ -1,5 +1,5 @@
-"""Fixed-rank LRE editor on read5 caches only. Run from lre_six_20261223."""
-from sca.layout import artifact
+"""Fixed-rank LRE editor on read5 caches only."""
+from common.paths import artifact
 import hashlib
 import json
 import random
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import torch
 from baselines.lre import read_adapter as r
-from sca import lm
+from common import lm
 from baselines.lre.paired_scoring import score
 
 MODELS = {'llama-8b': 8, 'qwen3-8b': 13, 'glm4-9b': 15}

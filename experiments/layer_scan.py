@@ -1,18 +1,18 @@
 """Step one's ablation on ALL names, one layer at a time, keeping the mean .
 
-As layer_curve_delete.py with one change, the operation: at one layer d (each of 1..31 in turn), at every token of the
+At one layer d (each of 1..31 in turn), at every token of the
 name, only the differences between people along M are removed and what every name shares is kept:
     x  ->  x - (x - mu) M M^T
 mu = the mean over all names alone at layer d: at the name's last token the mean of last-token states, at its earlier
 tokens the mean of earlier-token states (each position keeps what every name shares at such a position). M is the
 identifying part Q, the base P, or as many random directions as Q has (seed d), all from the split of layer d (all names
 alone, last token, variance below --pin of the largest -> base). The same rule for all three.
-Prompt: the name first, then "\\nQ: <wording 1> <format>\\nA:", then the original answer (the model's own, all_answers.py,
+Prompt: the name first, then "\\nQ: <wording 1> <format>\\nA:", then the original answer (the model's own, preprocessing/collect_answers.py,
 cleaned). Saved per name, attribute and row: log-probability of the first 2 tokens, the first 3, and the whole answer.
 Order: the 500 names drawn at random with seed 0 first (so the 100 used before come early), then the rest; --shard k/n.
 
-    python layer_curve_mean.py --answers <all.json> --shard 0/4 --out <file.pt> --gpu 0"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+    python run.py layer-scan --answers <all.json> --shard 0/4 --out <file.pt> --gpu 0"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     L = list(range(args.first, args.last + 1))

@@ -1,5 +1,5 @@
-"""Run from lre_six_20261223 directory, with templates file as second argument. CPU, first 100 of seed zero."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Takes the templates file as second argument. CPU, first 100 of seed zero."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os,sys,json,csv,statistics as st,runpy
 from pathlib import Path
 os.environ.update(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='16',MKL_NUM_THREADS='16',OPENBLAS_NUM_THREADS='1',TOKENIZERS_PARALLELISM='false')
@@ -7,7 +7,7 @@ import torch,numpy as np
 torch.set_num_threads(16); torch.set_num_interop_threads(1)
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 
-from sca.models import SUBJECTS
+from common.models import SUBJECTS
 m=sys.argv[1]
 W=runpy.run_path(sys.argv[2])['WORDINGS']
 D=Path('full_read_v1')

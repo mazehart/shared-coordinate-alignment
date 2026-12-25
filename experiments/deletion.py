@@ -3,19 +3,19 @@ that attribute's answer, and keep them in the others?
 
 The deletion takes away the differences between people along V and keeps what every name shares; so the reading is the
 same thing in the answer. For a person and an attribute, the score of each option v is the one step two's subspaces were
-found with (attribute_even.py): log P(the whole of ' v' after the prompt), and the mean over the options is taken out.
-A person's difference = their scores minus the mean over all the people (difference_readout_report.py). Saved here: every person's log P of every option, untouched and after every deletion; no person is chosen by their answer.
+found with (method/attribute_basis.py): log P(the whole of ' v' after the prompt), and the mean over the options is taken out.
+A person's difference = their scores minus the mean over all the people. Saved here: every person's log P of every option, untouched and after every deletion; no person is chosen by their answer.
 
-Deletions (as subspace_ablation.py / first_order_check.py; the mean kept, every token of the name, one layer at a time):
+Deletions (the mean kept, every token of the name, one layer at a time):
 each attribute's first k directions, k random identifying directions (seed = layer), the k directions along which all
 names differ most, and the whole identifying part; k = 1, 2, 5, 10, 20, 50, 100, 200. Layers: --layers, default 8 and 12,
-the two layers where the amount each set moves the names is known from saved data (first_order_check.py, (3)).
-People: the 100 names of subspace_ablation.py (not on the 3,000 list, seed 0). Options and wordings: the 3,000 list's.
+the two layers where the amount each set moves the names is known from saved data.
+People: 100 names (not on the 3,000 list, seed 0). Options and wordings: the 3,000 list's.
 The options are read with the cache: the prompt once per deletion, then each option's tokens; checked at the start
 against a plain forward of prompt + option.
 
-    python difference_readout.py --shard 0/3 --out <file.pt> --gpu 0"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+    python run.py deletion --shard 0/3 --out <file.pt> --gpu 0"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -43,7 +43,7 @@ def main():
     runs = {d: args.runs for d in args.layers} if args.runs else RUNS
     assert single_gpu_visible()
     import torch
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     L = list(args.layers)

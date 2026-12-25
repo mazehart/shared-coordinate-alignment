@@ -1,7 +1,7 @@
-"""Freeze RAVEL target pairs for LRE. Run in ravel_env with --root /path/to/lre_six_20261223.
+"""Freeze RAVEL target pairs for LRE. Run in the RAVEL environment; --root is the trial directory.
 Only the output directory is written. No model weights or future MDAS runs required.
 """
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os,sys,json,argparse
 from pathlib import Path
 os.environ.update(CUDA_VISIBLE_DEVICES='',TOKENIZERS_PARALLELISM='false',OMP_NUM_THREADS='2')

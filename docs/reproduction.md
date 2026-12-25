@@ -2,20 +2,23 @@
 
 ## Repository Structure
 
-- [sca/](../sca/): Core coordinate operations, model utilities and attribute basis estimation.
+- [run.py](../run.py): Entry point for every experiment.
+- [method/](../method/): Coordinate operations, attribute basis estimation, reading and writing.
 - [baselines/](../baselines/): RAVEL/MDAS, LRE and GFR comparison methods.
 - [preprocessing/](../preprocessing/): Name sampling, reference sets, factual answers and matched trial construction.
-- [experiments/](../experiments/): Reading, writing, coordinate correspondence, ablation, indirect evaluation and role composition.
+- [experiments/](../experiments/): Coordinate correspondence, ablation, indirect evaluation and role composition.
+- [common/](../common/): Model loading, scoring, metrics and paths.
+- [tools/](../tools/): Audits and one-off checks.
 - [configs/](../configs/): Experimental parameters and selected attribute dimensions.
 - [results/](../results/): Aggregate results.
 - [scripts/](../scripts/) and [tests/](../tests/): Reproduction checks and unit tests.
 
 ## Installation
 
-For the core coordinate operations and CPU tests:
+The repository is run in place; no package installation is needed. The core coordinate operations and CPU tests only require NumPy:
 
 ```bash
-pip install -e .
+pip install numpy
 ```
 
 For model-based experiments, install the dependencies in [requirements.txt](../requirements.txt) in a compatible GPU environment. See [baseline dependencies](upstream.md) for the pinned upstream versions.
@@ -28,7 +31,7 @@ The core coordinate replacement operation can be used independently of model loa
 
 ```python
 import numpy as np
-from sca.coordinates import replace
+from method.coordinates import replace
 
 state = np.array([1.0, 2.0, 3.0])
 mean = np.zeros(3)
@@ -47,26 +50,26 @@ The full experiments require model checkpoints and the reference/held-out data a
 
 ```bash
 # List experiment commands
-sca --list
+python run.py --list
 
 # Verify the core implementation
 bash scripts/check.sh
 
 # Validate reading from a prepared data root
-sca --data-root ./data coordinate-controls --check
+python run.py --data-root ./data coordinate-controls --check
 
 # Attribute writing and role composition
-CUDA_VISIBLE_DEVICES=0 sca --data-root ./data --seed 1 interference llama-8b
-CUDA_VISIBLE_DEVICES=0 sca --data-root ./data --seed 2 compose-roles qwen3-8b
+CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 1 interference llama-8b
+CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 2 compose-roles qwen3-8b
 
 # A single generation run (one model and one seed)
-CUDA_VISIBLE_DEVICES=0 sca --data-root ./data --seed 0 indirect-qa glm4-9b
+CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 0 indirect-qa glm4-9b
 
 # Full 27B evaluation requires all three frozen pairs.csv files
 # (three models × three seeds, 8,100 pairs in total).
 # Check the prepared data before scoring.
-sca --data-root ./data judge-indirect-qa data
-CUDA_VISIBLE_DEVICES=0 sca --data-root ./data judge-indirect-qa judge
+python run.py --data-root ./data judge-indirect-qa data
+CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data judge-indirect-qa judge
 ```
 
 The experimental settings, including selected widths, are fixed in [configs/](../configs/). See the data guide before running against existing checkpoints or generating new ones.

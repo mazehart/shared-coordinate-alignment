@@ -1,4 +1,4 @@
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 import json,statistics as st,torch
 def score(mt,m,a,t,names,wh,bias,out,log):

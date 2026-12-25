@@ -3,7 +3,7 @@ Original six attributes, three 100-name draws, same fitting candidate sets.
 Reuse completed original tensor rows at exactly matching rank, never interpolate.
 GPU execution is explicit; --check and --report are CPU-only.
 """
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse, csv, os, sys, statistics as st
 from pathlib import Path
 from experiments.reading_data import HERE,MODELS,SIX,LAYERS,load,widths,retention,deletion_rows
@@ -69,7 +69,7 @@ class Experiment:
     @torch.inference_mode()
     def run(self,folder):
         assert single_gpu_visible(), 'Explicit GPU UUID required'
-        from sca import lm
+        from common import lm
         assert hasattr(lm,'start'), lm.__file__
         torch.cuda.set_per_process_memory_fraction(float(os.environ.get('CAP','.50')))
         tok,model=lm.load(self.m,'float32');dev=model.device;d=self.d

@@ -1,7 +1,7 @@
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from baselines.lre.adapter import *
 from baselines.lre import adapter as official
-from sca import lm
+from common import lm
 import transformers,tempfile
 for m in ('llama-8b','qwen3-8b','glm4-9b'):
  meta=json.loads(Path('inputs',m+'.json').read_text())

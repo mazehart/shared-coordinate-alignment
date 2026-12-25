@@ -1,17 +1,5 @@
-"""Which attributes does putting in one value bring along? Every value of every attribute, one at a time, put into the
-average person : the edit counterpart of the deletion table.
-
-As edit_concept.py with one value at a time over all seven attributes, at one setting: layer 8 (every attribute is still
-to be read there; domain is read first, at 8-11) and k = 20 directions (where the one-attribute edit reached its
-plateau, 0.93). In the state after layer 8: every token of the name, the identifying part set to what every name shares
-(the average person); the name's last token, + c_a(v) = s_a ((h(v) - mean over a's values of h) V_a) V_a^T (h(v): the
-value put in alone, last token; V_a: a's first 20 directions; s_a: the people's differences over the values', on V_a).
-Birth years written as decades ("189" -> "1890s"; they do not go in, kept as a stated shortfall). Carriers: the 100
-names of the deletions (not on the 3,000 list, seed 0). Rows: untouched; average person; each value of each attribute.
-Read: every attribute's option log-probabilities (cached prompt, then each option).
-
-    python edit_relations.py --shard 0/3 --out <file.pt> --gpu 1"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Original carrier intervention restricted to industry."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -36,7 +24,8 @@ def main():
     args = parser.parse_args()
     assert single_gpu_visible()
     import torch
-    from sca import lm
+    torch.cuda.set_per_process_memory_fraction(.45)
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     d, K = args.layer, args.k
@@ -47,8 +36,8 @@ def main():
     @torch.no_grad()
     def last_and_early(texts):
         lasts, esum, en = [], torch.zeros(model.config.hidden_size, dtype=torch.float64, device=dev), 0
-        for i in range(0, len(texts), 256):
-            ids = [alone_ids(n) for n in texts[i: i + 256]]
+        for i in range(0, len(texts), 64):
+            ids = [alone_ids(n) for n in texts[i: i + 64]]
             width = max(len(x) for x in ids)
             h = model.model(torch.tensor([x + [0] * (width - len(x)) for x in ids], device=dev), output_hidden_states=True).hidden_states[d]
             lasts.append(h[torch.arange(len(ids), device=dev), torch.tensor([len(x) - 1 for x in ids], device=dev)].double())
@@ -64,13 +53,21 @@ def main():
     Q = vec[:, ~pin].float()
     mu_last, mu_early = X.mean(0).float(), early.float()
     li = json.load(open(args.list))
-    attrs = list(li['attrs'])
+    attrs = ['industry']
     vals = {a: li['attrs'][a]['values'] for a in attrs}
     C = {}
     for a in attrs:
         kp = torch.load(f'{args.runs}/{a}.pt', weights_only=False)
         V = kp['dirs'][d][:, :K].double().to(dev)
+        assert V.shape[1]==K
         Pp = kp['place'][d][:, :K].double().to(dev)
+        if K==100:
+            lookup={n:i for i,n in enumerate(names_all)}
+            raw=X[[lookup[n] for n in kp['names']]] @ V
+            rel=(raw[:,:50]-Pp).norm()/Pp.norm()
+            print('projection check',a,float(rel))
+            assert rel<.01
+            Pp=raw.half().double()
         Pp = Pp - Pp.mean(0)
         h, _ = last_and_early([v + '0s' if a == 'year' else v for v in vals[a]])
         cv = (h - h.mean(0)) @ V
@@ -122,7 +119,15 @@ def main():
     logp = {a: torch.full((len(people), len(rows), len(opts[a])), float('nan')) for a in attrs}
     save = lambda upto, ended: torch.save(dict(logp={a: v[:upto] for a, v in logp.items()}, names=people[:upto], attrs=attrs, values=vals,
                                                rows=rows, layer=d, k=K, ended=ended), args.out)
+    start_row=0
+    if os.path.isfile(args.out):
+        prev=torch.load(args.out,map_location='cpu',weights_only=True)
+        start_row=len(prev['names'])
+        assert prev['names']==people[:start_row] and prev['layer']==d and prev['k']==K
+        assert prev['values']==vals and prev['rows']==rows
+        logp['industry'][:start_row]=prev['logp']['industry']
     for i, n in enumerate(people):
+        if i<start_row: continue
         base = alone_ids(n)
         pos = list(range(start, len(base)))
         for a in attrs:

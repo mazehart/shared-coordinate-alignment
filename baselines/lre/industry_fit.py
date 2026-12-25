@@ -1,5 +1,5 @@
-"""Fixed-block driver for evandez/relations@1b9ec3c. Run from lre_six_20261223."""
-from sca.layout import artifact
+"""Fixed-block driver for evandez/relations@1b9ec3c."""
+from common.paths import artifact
 import os,sys,importlib.util,inspect,random,time,json,hashlib
 from pathlib import Path
 import torch
@@ -128,7 +128,7 @@ def task(mt,m,a,trial,meta):
  tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(out));tmp.replace(dest)
  log('finished',m,a,trial)
 if __name__=='__main__' and sys.argv[1]!='check':
- from sca import lm
+ from common import lm
  m=sys.argv[1];trial=int(sys.argv[2])
  meta=json.loads(Path('industry_ext/inputs',m+'.json').read_text())
  assert meta['layer']=={'llama-8b':8,'qwen3-8b':13,'glm4-9b':15}[m]

@@ -1,5 +1,5 @@
-"""CPU-only selection for completed descriptor trials. Run from lre_six_20261223."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""CPU-only selection for completed descriptor trials."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os,sys,time,random,hashlib,json,statistics,csv,traceback,fcntl
 from pathlib import Path
 from collections import Counter,defaultdict
@@ -11,7 +11,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 lock=(OUT/'lre_reference.lock').open('a')
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 from baselines.lre import adapter as o
-from sca import lm
+from common import lm
 import torch
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 torch.set_num_threads(12);torch.set_num_interop_threads(1)

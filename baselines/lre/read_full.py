@@ -1,11 +1,11 @@
-"""From runs/lre_six_20261223: python -B full_read_v1/lre_cpu.py llama-8b"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""LRE reading over the full candidate vocabulary: python run.py read-full llama-8b"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os,sys,json,random,hashlib
 from pathlib import Path
 os.environ['CUDA_VISIBLE_DEVICES']=''
 
 from baselines.lre import adapter as o
-from sca import lm
+from common import lm
 import torch
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 from copy import deepcopy

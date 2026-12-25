@@ -2,7 +2,7 @@
 per-layer ablation, the mean kept, under three wordings of each question that put the name first, in the middle, and at
 the end .
 
-As layer_curve_mean.py (split of each layer 1..31 from all names alone, random directions seed = layer, the same 100
+As experiments/layer_scan.py (split of each layer 1..31 from all names alone, random directions seed = layer, the same 100
 names drawn with seed 0, x -> x - (x - mu) M M^T at every token of the name). One change: the wording, three per
 attribute (WORDINGS; 'first' is the question used so far). With the name inside the question, the words before it reach
 the name's states, so these differ between wordings; the directions stay those of names alone. mu = what every name
@@ -10,10 +10,10 @@ shares in THIS wording at such a position: the mean over all names put in the sa
 at the name's last token and at its earlier tokens. The original answer = the model's own greedy reply to that wording
 (cut at the first line break, ". " or double space). Read: log-probability of the first 2 tokens, the first 3, and the
 whole original answer, untouched and after each change. Also saved: the replies and whether each agrees with the reply
-to the question used so far (all_answers.py).
+to the question used so far (collect_answers.py).
 
-    python position_curve_mean.py --answers <all.json> --attrs gender year --out <file.pt> --gpu 0"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+    python run.py position-prompts --answers <all.json> --attrs gender year --out <file.pt> --gpu 0"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -60,7 +60,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     W = model.config.hidden_size

@@ -1,4 +1,4 @@
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import csv,statistics as st
 from collections import Counter
 from experiments.reading_data import HERE,MODELS,SIX,widths

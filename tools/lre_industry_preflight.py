@@ -1,5 +1,5 @@
 """CPU-only check of Industry references, held-out labels and RAVEL pair identities."""
-from sca.layout import artifact
+from common.paths import artifact
 import os
 os.environ['CUDA_VISIBLE_DEVICES'] = ''
 import random

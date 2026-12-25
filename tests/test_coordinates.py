@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from sca.coordinates import centered_projection, match_scale, replace, contribution
+from method.coordinates import centered_projection, match_scale, replace, contribution
 
 class CoordinateTests(unittest.TestCase):
     def setUp(self):

@@ -1,12 +1,12 @@
 """Extract the complete name state at the fixed evaluation layer on CPU."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 import os,sys,json,time,torch,numpy as np
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 assert os.environ.get('CUDA_VISIBLE_DEVICES')==''
 here=artifact('lre_six_20261223/probe')
 
-from sca.models import SUBJECTS
+from common.models import SUBJECTS
 m=sys.argv[1]
 meta=json.loads((here.parent/'inputs'/(m+'.json')).read_text())
 l=meta['layer']

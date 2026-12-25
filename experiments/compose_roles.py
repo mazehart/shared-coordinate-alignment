@@ -1,8 +1,8 @@
 """Role construction on one fixed mean-name state; real providers only supply attribute strings."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import csv,json,os,sys,random,statistics as st
 from pathlib import Path
-from sca.coordinates import contribution
+from method.coordinates import contribution
 import torch
 from experiments import role_reference as ref
 ROOT=artifact('explore7/profile_reference_selected')
@@ -29,7 +29,7 @@ def choose_placeholder(tok,prefix,suffixes):
 @torch.inference_mode()
 def run(m):
     assert single_gpu_visible()
-    from sca import lm
+    from common import lm
     torch.cuda.set_per_process_memory_fraction(.55)
     old,paths,z,targets,_=ref.plan(m);k=ref.widths(m);d=M[m]
     tok,model=lm.load(m,'float32');dev=model.device

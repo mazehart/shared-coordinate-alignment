@@ -1,5 +1,5 @@
 """Fixed-layer project adapter for the unmodified GFR per-relation probe."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from baselines.gfr.data import D,prepare,save,LAYERS,load
 import sys
 sys.path.insert(0, str(artifact('gfr_matched/read')))

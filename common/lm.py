@@ -1,4 +1,4 @@
-"""A subject model and the prompt mechanics every tool shares, for any of the subject models (sca.models).
+"""A subject model and the prompt mechanics every tool shares, for any of the subject models (common.models).
 
 load        tokenizer and model (bfloat16 by default, sdpa attention, frozen, greedy generation settings).
 render      the chat prompt of one user message (no system message added by us; thinking off where the template has it).
@@ -18,7 +18,7 @@ SENTINEL = ''
 
 
 def path_of(model):
-    """A subject key (sca.models) or a model folder."""
+    """A subject key (common.models) or a model folder."""
     return SUBJECTS.get(model, resolve(model))
 
 

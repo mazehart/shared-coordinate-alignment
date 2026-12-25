@@ -1,7 +1,7 @@
 """Direct replacement 20 vs reading-selected k, no reset."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
-from sca.coordinates import replace as replace_coordinates
+from method.coordinates import replace as replace_coordinates
 import argparse,csv,json,os,torch
 D=artifact('explore7/selected_direct')
 R=RUNS
@@ -78,7 +78,7 @@ def report(m):
 def run(m):
     assert single_gpu_visible()
     torch.cuda.set_per_process_memory_fraction(.45)
-    from sca import lm
+    from common import lm
     tok, model = lm.load(m, 'float32')
     dev=model.device
     d=M[m]

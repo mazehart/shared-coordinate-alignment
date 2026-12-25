@@ -1,5 +1,5 @@
 """Industry using original attribute gradients. Only the selected block requires a derivative."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -22,7 +22,7 @@ def main():
     assert single_gpu_visible()
     import torch
     torch.cuda.set_per_process_memory_fraction(.45)
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     L = list(args.layers)

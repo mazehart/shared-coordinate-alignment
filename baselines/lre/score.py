@@ -1,5 +1,5 @@
 """Offline top-1 within the candidate list, using projected first-token logits."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import sys,os,json,csv,statistics as st
 from pathlib import Path
 os.environ['CUDA_VISIBLE_DEVICES']=''

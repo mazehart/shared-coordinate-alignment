@@ -1,5 +1,5 @@
 """Independently compare raw duplicated dot products and token-deduplicated scores."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from baselines.gfr.data import D,load,prepare
 import torch
 torch.set_num_threads(2)

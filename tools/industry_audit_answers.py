@@ -1,5 +1,5 @@
-"""Run in runs/industry_7/qa or locally under 人物构造/Industry/qa with synced answers."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Audit the collected Industry answers."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 from collections import Counter
 import json

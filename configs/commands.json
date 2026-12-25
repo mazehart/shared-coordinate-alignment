@@ -1,310 +1,246 @@
 {
   "collect-answers": {
     "module": "preprocessing.collect_answers",
-    "cwd": ".",
-    "source": "preprocessing/all_answers.py"
+    "cwd": "."
   },
   "sample-names": {
     "module": "preprocessing.sample_names",
-    "cwd": ".",
-    "source": "preprocessing/even_names.py"
+    "cwd": "."
   },
   "layer-scan": {
     "module": "experiments.layer_scan",
-    "cwd": ".",
-    "source": "preprocessing/layer_curve_mean.py"
+    "cwd": "."
   },
   "build-reference": {
     "module": "preprocessing.build_reference",
-    "cwd": ".",
-    "source": "subspace_even_llama-8b_20261119_01/even_list.py"
+    "cwd": "."
   },
   "attribute-basis": {
-    "module": "sca.methods.attribute_basis",
-    "cwd": ".",
-    "source": "subspace_even_llama-8b_20261119_01/script.py"
+    "module": "method.attribute_basis",
+    "cwd": "."
   },
   "deletion": {
-    "module": "sca.methods.deletion",
-    "cwd": ".",
-    "source": "name_single_20261223_s012/llama-8b_difference_readout/run.py"
+    "module": "experiments.deletion",
+    "cwd": "."
   },
   "carrier-write": {
-    "module": "sca.methods.carrier_write",
-    "cwd": ".",
-    "source": "name_single_20261223_s012/llama-8b_edit_relations/run.py"
+    "module": "experiments.carrier_write",
+    "cwd": "."
   },
   "industry-basis": {
-    "module": "sca.methods.industry_basis",
-    "cwd": ".",
-    "source": "industry_7/basis/basis.py"
+    "module": "method.industry_basis",
+    "cwd": "."
   },
   "industry-write": {
-    "module": "sca.methods.industry_write",
-    "cwd": ".",
-    "source": "industry_7/basis/write.py"
+    "module": "experiments.industry_write",
+    "cwd": "."
   },
   "prepare-industry": {
     "module": "preprocessing.prepare_industry",
-    "cwd": "runs/industry_7/basis",
-    "source": "industry_7/basis/prepare.py"
+    "cwd": "runs/industry_7/basis"
   },
   "industry-answers": {
     "module": "preprocessing.industry_answers",
-    "cwd": "runs/industry_7/qa",
-    "source": "industry_7/qa/industry_qa.py"
+    "cwd": "runs/industry_7/qa"
   },
   "audit-industry": {
-    "module": "preprocessing.audit_industry",
-    "cwd": "runs/industry_7/qa",
-    "source": "industry_7/qa/audit.py"
+    "module": "tools.industry_audit_answers",
+    "cwd": "runs/industry_7/qa"
   },
   "industry-basis-report": {
-    "module": "experiments.industry_basis_report",
-    "cwd": "runs/industry_7/basis",
-    "source": "industry_7/basis/report.py"
+    "module": "tools.industry_basis_report",
+    "cwd": "runs/industry_7/basis"
   },
   "industry-read": {
     "module": "experiments.industry_read",
-    "cwd": "runs/industry_7/read",
-    "source": "industry_7/read/evaluate_industry.py"
+    "cwd": "runs/industry_7/read"
   },
   "prepare-trials": {
     "module": "preprocessing.prepare_trials",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/prepare.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "prepare-industry-trials": {
     "module": "preprocessing.prepare_industry_trials",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/prepare_inputs.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "paired-scoring": {
     "module": "baselines.lre.paired_scoring",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read5/paired_score.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "select-reference": {
     "module": "baselines.lre.select_reference",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/reference_selection/lre_reference.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "read-full": {
     "module": "baselines.lre.read_full",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/full_read_v1/lre_cpu.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "freeze-pairs": {
     "module": "preprocessing.freeze_pairs",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read5/ravel_pairs.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "freeze-industry-pairs": {
     "module": "preprocessing.freeze_industry_pairs",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/freeze_industry.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "extract-states": {
     "module": "preprocessing.extract_states",
-    "cwd": "runs/lre_six_20261223/probe",
-    "source": "lre_six_20261223/probe/extract.py"
+    "cwd": "runs/lre_six_20261223/probe"
   },
   "probe-diagnostic": {
-    "module": "baselines.ravel.probe_diagnostic",
-    "cwd": "runs/lre_six_20261223/probe",
-    "source": "lre_six_20261223/probe/diagnostic.py"
+    "module": "tools.ravel_probe_diagnostic",
+    "cwd": "runs/lre_six_20261223/probe"
   },
   "probe-coordinates": {
     "module": "experiments.probe_coordinates",
-    "cwd": "runs/lre_six_20261223/probe",
-    "source": "lre_six_20261223/probe/diagnostic_basis.py"
+    "cwd": "runs/lre_six_20261223/probe"
   },
   "build-labels": {
     "module": "preprocessing.build_labels",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/full_read_v1/build_labels.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "read-attributes": {
-    "module": "experiments.read_attributes",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/full_read_v1/ours.py"
+    "module": "method.read_attributes",
+    "cwd": "runs/lre_six_20261223"
   },
   "select-width": {
     "module": "experiments.select_width",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/reference_selection/ours_ref.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "evaluate-reading": {
     "module": "experiments.evaluate_reading",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read_eval.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "position-fixed-width": {
     "module": "experiments.position_fixed_width",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/position_read_v1/position_read16.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "audit-tokens": {
-    "module": "baselines.gfr.audit_tokens",
-    "cwd": "runs/gfr_matched/read",
-    "source": "gfr_matched/read/audit_tokens.py"
+    "module": "tools.gfr_audit_tokens",
+    "cwd": "runs/gfr_matched/read"
   },
   "tie-check": {
-    "module": "baselines.gfr.tie_check",
-    "cwd": "runs/gfr_matched/read",
-    "source": "gfr_matched/read/tie_check.py"
+    "module": "tools.gfr_tie_check",
+    "cwd": "runs/gfr_matched/read"
   },
   "write-attributes": {
-    "module": "experiments.write_attributes",
-    "cwd": "runs/explore7",
-    "source": "explore7/selected_direct/run.py"
+    "module": "method.write_attributes",
+    "cwd": "runs/explore7"
   },
   "write-matched": {
     "module": "experiments.write_matched",
-    "cwd": "runs/explore7",
-    "source": "explore7/paired_direct/run.py"
+    "cwd": "runs/explore7"
   },
   "provider-profiles": {
     "module": "experiments.provider_profiles",
-    "cwd": "runs/explore7",
-    "source": "explore7/profile/run.py"
+    "cwd": "runs/explore7"
   },
   "role-reference": {
     "module": "experiments.role_reference",
-    "cwd": "runs/explore7",
-    "source": "explore7/profile_reference_selected/reference_direct.py"
+    "cwd": "runs/explore7"
   },
   "compose-roles": {
     "module": "experiments.compose_roles",
-    "cwd": "runs/explore7",
-    "source": "explore7/role_shared.py",
-    "seeded": true
+    "cwd": "runs/explore7"
   },
   "interference": {
     "module": "experiments.interference",
-    "cwd": "runs/explore7",
-    "source": "explore7/interference_shared.py",
-    "seeded": true
+    "cwd": "runs/explore7"
   },
   "indirect-qa": {
     "module": "experiments.indirect_qa",
-    "cwd": "runs/explore7",
-    "source": "explore7/semantic_shared.py",
-    "seeded": true
+    "cwd": "runs/explore7"
   },
   "judge-indirect-qa": {
     "module": "experiments.judge_indirect_qa",
-    "cwd": "runs/explore7",
-    "source": "explore7/semantic_qwen27b/run.py"
+    "cwd": "runs/explore7"
   },
   "coordinate-controls": {
     "module": "experiments.coordinate_controls",
-    "cwd": "runs/explore7",
-    "source": "explore7/selected_controls_20261225/reading_controls.py"
+    "cwd": "runs/explore7"
   },
   "attribute-ablation": {
     "module": "experiments.attribute_ablation",
-    "cwd": "runs/explore7",
-    "source": "explore7/selected_controls_20261225/ablation_selected.py"
+    "cwd": "runs/explore7"
   },
   "position-prompts": {
     "module": "preprocessing.position_prompts",
-    "cwd": "runs/explore7",
-    "source": "explore7/selected_controls_20261225/position_curve_mean.py"
+    "cwd": "runs/explore7"
   },
   "name-position": {
     "module": "experiments.name_position",
-    "cwd": "runs/explore7",
-    "source": "explore7/selected_controls_20261225/position_selected.py"
+    "cwd": "runs/explore7"
   },
   "position-summary": {
     "module": "experiments.position_summary",
-    "cwd": "runs/explore7",
-    "source": "explore7/selected_controls_20261225/position_summary.py"
+    "cwd": "runs/explore7"
   },
   "gfr-read": {
     "module": "baselines.gfr.read",
-    "cwd": "runs/gfr_matched/read",
-    "source": "gfr_matched/read/run.py"
+    "cwd": "runs/gfr_matched/read"
   },
   "lre-read": {
     "module": "baselines.lre.read",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read5/lre_reference.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-write": {
     "module": "baselines.lre.write",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read5/write100.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "gfr-verify": {
-    "module": "baselines.gfr.verify",
-    "cwd": "runs/gfr_matched/read",
-    "source": "gfr_matched/read/verify.py"
+    "module": "tools.gfr_verify",
+    "cwd": "runs/gfr_matched/read"
   },
   "lre-score": {
     "module": "baselines.lre.score",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/full_read_v1/lre_score.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-fit": {
     "module": "baselines.lre.adapter",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/official.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-fit-matched": {
     "module": "baselines.lre.read_adapter",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read5/only_read.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "ravel-probe": {
     "module": "baselines.ravel.probe",
-    "cwd": "runs/lre_six_20261223/probe",
-    "source": "lre_six_20261223/probe/train.py"
+    "cwd": "runs/lre_six_20261223/probe"
   },
   "lre-validate": {
-    "module": "baselines.lre.validate",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/validate_adapter.py"
+    "module": "tools.lre_validate",
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-audit": {
-    "module": "baselines.lre.audit",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/read5/verify.py"
+    "module": "tools.lre_audit",
+    "cwd": "runs/lre_six_20261223"
   },
   "ravel-mdas": {
     "module": "baselines.ravel.mdas",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/mdas512.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "ravel-mdas-industry": {
     "module": "baselines.ravel.industry_mdas",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/mdas_industry.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-read-industry": {
     "module": "baselines.lre.industry_read",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/read5/lre_reference.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-fit-industry": {
     "module": "baselines.lre.industry_fit",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/read5/only_read.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-write-industry": {
     "module": "baselines.lre.industry_write",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/read5/write100.py"
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-preflight-industry": {
-    "module": "baselines.lre.industry_preflight",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/read5/preflight.py"
+    "module": "tools.lre_industry_preflight",
+    "cwd": "runs/lre_six_20261223"
   },
   "lre-audit-industry": {
-    "module": "baselines.lre.industry_audit",
-    "cwd": "runs/lre_six_20261223",
-    "source": "lre_six_20261223/industry_ext/read5/verify.py"
+    "module": "tools.lre_industry_audit",
+    "cwd": "runs/lre_six_20261223"
   }
 }

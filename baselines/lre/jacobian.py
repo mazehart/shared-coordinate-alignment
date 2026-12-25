@@ -1,5 +1,5 @@
 """Full local Jacobian and intercept, one LRE reference prompt at a time."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import torch
 from torch.nn.attention import SDPBackend, sdpa_kernel
 

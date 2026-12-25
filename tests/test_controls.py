@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from sca.metrics import ba, proper_rotation, retention, deletion_rows
+from common.metrics import ba, proper_rotation, retention, deletion_rows
 from pathlib import Path
 import csv
 

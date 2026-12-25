@@ -1,12 +1,12 @@
-"""Only Industry. Original domain two-order format. Run as industry_7/qa on norya."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Only Industry. Original domain two-order format."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import sys,os,time,json
 from pathlib import Path
 import torch
 HERE=artifact('industry_7/qa')
 RUNS=HERE.parents[1]
 
-from sca import lm
+from common import lm
 INDUSTRIES=['Activism','Business','Companions','Computer Science','Dance','Design','Engineering','Explorers','Film and Theatre','Fine Arts','Government','History','Individual Sports','Invention','Language','Law','Math','Media Personality','Medicine','Military','Music','Natural Sciences','Outlaws','Philosophy','Religion','Social Sciences','Team Sports']
 wordings=['Which of these industries does this person belong to: '+', '.join(order)+'?' for order in (INDUSTRIES,INDUSTRIES[::-1])]
 how='Answer with the industry only.'

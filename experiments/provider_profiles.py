@@ -1,9 +1,9 @@
 """Seven-attribute profile construction and matched reverse ranking, seed 0."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import collections, json, os, random, sys
 from pathlib import Path
 import torch
-from sca import lm
+from common import lm
 
 ROOT = artifact('explore7/profile')
 RUN = ROOT.parents[1]

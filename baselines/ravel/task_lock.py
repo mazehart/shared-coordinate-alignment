@@ -1,5 +1,5 @@
 """Nonblocking per-task claims shared by both RAVEL workers."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import fcntl
 from contextlib import contextmanager
 

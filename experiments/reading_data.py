@@ -1,5 +1,5 @@
 """Shared frozen SCA settings. Read from original caches without modifying them."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import csv, json, statistics as st
 from collections import Counter
 from pathlib import Path
@@ -26,7 +26,7 @@ def widths(path=WIDTHS):
     assert len(rows)==63
     return w
 
-from sca.metrics import ba, proper_rotation, retention, deletion_rows
+from common.metrics import ba, proper_rotation, retention, deletion_rows
 
 class Reading:
     def __init__(self,runroot,m):

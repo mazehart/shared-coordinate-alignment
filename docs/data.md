@@ -1,6 +1,6 @@
 # Data and reproducibility
 
-Set `SCA_DATA_ROOT` or pass `sca --data-root PATH`. The directory is local, excluded from Git and separate from the Python package. It may be placed on any machine. The original cache keys remain inside `data/runs` to preserve compatibility with historical metadata; no source code is executed from those paths except the upstream baseline dependencies.
+Set `SCA_DATA_ROOT` or pass `python run.py --data-root PATH`. The directory is local, excluded from Git and separate from the source code. It may be placed on any machine. The original cache keys remain inside `data/runs` to preserve compatibility with historical metadata; no source code is executed from those paths except the upstream baseline dependencies.
 
 - `configs/pantheon_unique_names.json`: authorized name inventory.
 - `runs/subspace_even_*`: reference lists and six attribute basis tensors.
@@ -12,6 +12,6 @@ Set `SCA_DATA_ROOT` or pass `sca --data-root PATH`. The directory is local, excl
 
 Large upstream training checkpoints and Jacobian caches can be regenerated using the corresponding baseline commands; they are not included in the Git repository. Raw names, model responses and tensors are not published in Git. The independent local data snapshot is for the owner's research use only.
 
-The selected-width and role protocols are fixed by the packaged configuration. Use fresh output data for reruns where existing historical checkpoints use a different fingerprint. No model weights are bundled.
+The selected-width and role protocols are fixed by the files in `configs/`. Use fresh output data for reruns where existing historical checkpoints use a different fingerprint. No model weights are bundled.
 
 The local snapshot includes the exact adapted upstream Python files, frozen pairs and basis tensors. The LRE Jacobian caches and RAVEL weights are not part of this lightweight snapshot. Use a separate output directory for clean training; this snapshot is sufficient for CPU coordinate validation and frozen answer audit.

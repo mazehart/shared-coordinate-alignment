@@ -1,5 +1,5 @@
 """Audit saved weights against held-out draws, label sets, and per-class recalls."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from baselines.gfr.data import D,LAYERS,prepare,load,OLD
 import csv,statistics,sys
 import numpy as np

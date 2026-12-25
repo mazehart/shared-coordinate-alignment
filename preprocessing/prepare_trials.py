@@ -1,9 +1,9 @@
 """CPU-only reproducible input manifest for a six-attribute LRE adaptation.
 
-Run from runs/lre_six_20261223. Values, prompts, three test draws and original
+Values, prompts, three test draws and original
 candidate winners are taken without refiltering from the original experiment.
 """
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 import random, json
 import torch

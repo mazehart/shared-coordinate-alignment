@@ -1,8 +1,8 @@
 import unittest, subprocess, sys, tempfile, os, json
 from pathlib import Path
-from sca.layout import WIDTHS, CONFIG
+from common.paths import WIDTHS, CONFIG
 
-class PackageTest(unittest.TestCase):
+class RunTest(unittest.TestCase):
     def test_manifest(self):
         entries=json.loads((CONFIG/'commands.json').read_text())
         root=CONFIG.parent
@@ -11,14 +11,14 @@ class PackageTest(unittest.TestCase):
         self.assertTrue(WIDTHS.is_file())
     def test_cli_from_unrelated_directory(self):
         with tempfile.TemporaryDirectory() as directory:
-            result=subprocess.run([sys.executable,'-m','sca','--list'],cwd=directory,
-                env=dict(os.environ,PYTHONPATH=str(CONFIG.parent)),capture_output=True,text=True)
+            result=subprocess.run([sys.executable,str(CONFIG.parent/'run.py'),'--list'],cwd=directory,
+                capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
             for name in ('compose-roles','interference','indirect-qa','ravel-mdas','coordinate-controls'):
                 self.assertIn(name,result.stdout)
     def test_data_path_is_separate(self):
         with tempfile.TemporaryDirectory() as directory:
-            result=subprocess.run([sys.executable,'-c','from sca.layout import artifact; print(artifact("example"))'],
+            result=subprocess.run([sys.executable,'-c','from common.paths import artifact; print(artifact("example"))'],
                 env=dict(os.environ,SCA_DATA_ROOT=directory,PYTHONPATH=str(CONFIG.parent)),
                 capture_output=True,text=True,check=True)
             self.assertEqual(Path(result.stdout.strip()),Path(directory).resolve()/'runs/example')

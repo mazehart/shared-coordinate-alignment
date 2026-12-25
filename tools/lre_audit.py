@@ -1,5 +1,5 @@
-"""Read-only protocol audit. Run from any directory after syncing read5 results."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Read-only protocol audit."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 from itertools import product
 import json

@@ -1,5 +1,5 @@
 """Turn Industry QA into a list matching the existing six-attribute split."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 import csv,json,sys,time,re
 from collections import Counter

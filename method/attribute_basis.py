@@ -22,8 +22,8 @@ Read per layer:
 Saved: summary (JSON) and, for pictures, the first 200 directions per layer with their energies and every person's
 place on the first 50 (.pt, small).
 
-    python attribute_list.py --list <list.json> --attr country --out <prefix> --gpu 0"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+    python run.py attribute-basis --list <list.json> --attr country --out <prefix> --gpu 0"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -45,7 +45,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     L = list(args.layers)

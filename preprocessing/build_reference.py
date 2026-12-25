@@ -1,12 +1,12 @@
 """The list for every attribute: the 3,000 names spread most evenly in the identifying space at layer 16
-(even_names.py run 01; 2026-11-19, the user: "你可以挑选第16层吧"; "3000个人"). No label chose them.
-Values, from the model's own answers (all_answers.py run 01): an answer is cut at the first ". " or double space and
+(from sample_names.py). No label chose them.
+Values, from the model's own answers (collect_answers.py): an answer is cut at the first ". " or double space and
 stripped; a person has a value when the two wordings agree; an attribute's values are the answers that at least 20
-people of the list have (N = 20, the user). Halves: the list split at random (seed 0), only to say whether either half
+people of the list have (N = 20). Halves: the list split at random (seed 0), only to say whether either half
 gives the same subspace.
 
-    python3 even_list.py <order.json> <all.json> --out <list.json>"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+    python run.py build-reference <order.json> <all.json> --out <list.json>"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import collections
 import json

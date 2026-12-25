@@ -1,5 +1,5 @@
-"""Adapter for original RAVEL MDAS for Industry with six unchanged attributes. See MDAS.md."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Adapter for original RAVEL MDAS for Industry with six unchanged attributes."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import sys,os,json,random,hashlib,types,collections
 from pathlib import Path
 EXT=artifact('lre_six_20261223/industry_ext')
@@ -11,8 +11,8 @@ from transformers import LlamaForCausalLM
 from utils.generate_ravel_instance import RAVELMetadata,gen_train_split,gen_entity_test_split
 from utils.metric_utils import compute_metrics,compute_disentangle_score
 from baselines.ravel.industry_training import train_intervention,LowRankRotatedSpaceIntervention
-from sca.scoring import prompt_ids,get_states,score
-from sca import lm
+from common.scoring import prompt_ids,get_states,score
+from common import lm
 datasets.disable_progress_bars()
 
 class ExplicitTokens:
@@ -137,7 +137,7 @@ def first_ids(tok,strings):
 
 @torch.no_grad()
 def evaluate(a,meta,tok,model,rotate,src,raw,states,full=False):
-    from sca.scoring import _batches,_forward
+    from common.scoring import _batches,_forward
     from torch.nn.utils.parametrize import cached
     results={};scores={};iso=collections.defaultdict(list);cause=collections.defaultdict(list)
     layer=meta['layer']

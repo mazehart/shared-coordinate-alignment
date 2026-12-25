@@ -1,7 +1,7 @@
 """Add the industry row with the same protocol as the six factual tasks.
-Run via run.sh or watch.py in runs/industry_7/read, CPU only.
+CPU only.
 """
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import ast
 import csv
 import json
@@ -132,7 +132,7 @@ def encode_words(values):
         return torch.tensor(np.stack([cache[v] for v in values])).double()
     from transformers import AutoTokenizer,AutoConfig,AutoModelForCausalLM
 
-    from sca.models import SUBJECTS
+    from common.models import SUBJECTS
     path=SUBJECTS[m]
     tok=AutoTokenizer.from_pretrained(path,local_files_only=True)
     cfg=AutoConfig.from_pretrained(path,local_files_only=True)

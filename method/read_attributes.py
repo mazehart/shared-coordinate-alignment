@@ -1,12 +1,12 @@
 """Recompute candidate matching for each extended vocabulary, without refitting any parameters."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 import os,sys,json,time,torch,numpy as np,hashlib
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
 assert os.environ['CUDA_VISIBLE_DEVICES']==''
 here=artifact('lre_six_20261223/full_read_v1')
 
-from sca.models import SUBJECTS
+from common.models import SUBJECTS
 def save(file,d):
  tmp=file.with_suffix('.tmp')
  tmp.write_text(json.dumps(d,ensure_ascii=False))

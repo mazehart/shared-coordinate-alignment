@@ -1,4 +1,4 @@
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import torch,numpy as np,json
 from pathlib import Path
 p=artifact('lre_six_20261223/probe')

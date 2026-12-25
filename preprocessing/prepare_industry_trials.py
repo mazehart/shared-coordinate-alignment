@@ -1,5 +1,5 @@
 """Extend the six fixed draws with the same Industry labels used in GFR write."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 from pathlib import Path
 import json, random, torch
 ROOT = artifact('lre_six_20261223/industry_ext')

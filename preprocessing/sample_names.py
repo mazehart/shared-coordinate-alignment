@@ -10,8 +10,8 @@ Done for each layer of --layers; reported: how many of the last --n names the la
 of that size would share.
 Output --out (JSON: per layer the names in the order they are dropped, the last one last).
 
-    python even_names.py --out <file> --gpu 0 [--layers 8 12 16] [--n 3000]"""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+    python run.py sample-names --out <file> --gpu 0 [--layers 8 12 16] [--n 3000]"""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
 import os
@@ -30,7 +30,7 @@ def main():
     args = parser.parse_args()
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', str(args.gpu))
     import torch
-    from sca import lm
+    from common import lm
     tok, model = lm.load(args.model, 'float32')
     dev = model.device
     names = [q['name'] for q in json.loads(Path(args.names_file).read_text())]

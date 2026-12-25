@@ -1,11 +1,11 @@
-"""Paired open answers and condition-blind assessment. Original versus selected-width direct replacement. Run via start.sh."""
-from sca.layout import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
+"""Paired open answers and condition-blind assessment. Original versus selected-width direct replacement."""
+from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import csv, hashlib, json, random, sys, os, statistics
 from pathlib import Path
-from sca.coordinates import replace as replace_coordinates
+from method.coordinates import replace as replace_coordinates
 from collections import Counter,defaultdict
 import torch
-from sca import lm
+from common import lm
 
 ROOT=artifact('explore7/semantic_selected')
 SEED=int(os.environ.get('SCA_SEED','0'))

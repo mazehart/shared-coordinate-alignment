@@ -1,16 +1,16 @@
-"""Command-line entry points for the paper's experiments."""
+"""Run an experiment by name: python run.py [--data-root PATH] [--seed N] EXPERIMENT [ARGS]."""
 import argparse
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
-from .layout import CONFIG, DATA_ROOT
+from common.paths import CONFIG, DATA_ROOT
 
 COMMANDS = json.loads((CONFIG / "commands.json").read_text())
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="sca", description=__doc__)
+    parser = argparse.ArgumentParser(prog="run.py", description=__doc__)
     parser.add_argument("--data-root", type=Path, default=DATA_ROOT, help="independent experiment data directory")
     parser.add_argument("--seed", type=int, choices=(0, 1, 2), default=0)
     parser.add_argument("--list", action="store_true", help="list experiments")
@@ -18,8 +18,11 @@ def main(argv=None):
     parser.add_argument("args", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     if args.list:
-        for name, entry in sorted(COMMANDS.items()):
-            print(f"{name:28} {entry['module']}")
+        for group in ("preprocessing", "method", "experiments", "baselines", "tools"):
+            print(f"{group}/")
+            for name, entry in sorted(COMMANDS.items()):
+                if entry["module"].split(".")[0] == group:
+                    print(f"  {name:26} {entry['module']}")
         return 0
     if args.experiment is None:
         parser.print_help()
@@ -37,7 +40,7 @@ def main(argv=None):
                  *(f"explore7/{n}_rep{s}" for n in ("role","interference","semantic") for s in (1,2))):
         (data / "runs" / name).mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, SCA_DATA_ROOT=str(data), SCA_SEED=str(args.seed))
-    env["PYTHONPATH"] = os.pathsep.join(filter(None,(str(Path(__file__).resolve().parents[1]),env.get("PYTHONPATH"))))
+    env["PYTHONPATH"] = os.pathsep.join(filter(None,(str(Path(__file__).resolve().parent),env.get("PYTHONPATH"))))
     return subprocess.call([sys.executable, "-m", spec["module"], *args.args], cwd=cwd, env=env)
 
 if __name__ == "__main__":
