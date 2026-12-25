@@ -23,3 +23,7 @@ dist/
 *.bib
 *.zip
 *.tmp
+
+# Private local manuscript and migration backup
+/paper/
+/migration_backup_*/

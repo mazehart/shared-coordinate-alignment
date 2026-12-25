@@ -16,7 +16,8 @@ experiments = ["torch", "transformers", "scipy", "scikit-learn", "datasets", "sa
 sca = "sca.cli:main"
 
 [tool.setuptools.package-data]
-sca = ["config/*.json", "config/*.csv"]
+configs = ["*.json", "*.csv"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["sca*", "baselines*", "experiments*", "preprocessing*", "configs*"]

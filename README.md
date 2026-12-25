@@ -4,11 +4,11 @@ Research implementation for **Shared Coordinates Between Names and Attribute Con
 
 ## Structure
 
-- `src/sca/methods/` — identification-space and attribute-basis estimation, carrier writing and deletion.
-- `src/sca/data/` — name sampling, factual answers, reference and held-out preparation, frozen matched trials.
-- `src/sca/baselines/` — LRE, RAVEL/MDAS and GFR adapters.
-- `src/sca/experiments/` — reading, writing, coordinate controls, ablation, position, interference, indirect QA and role composition.
-- `src/sca/config/` — immutable experiment settings and selected widths.
+- `sca/methods/` — identification-space and attribute-basis estimation, carrier writing and deletion.
+- `preprocessing/` — name sampling, factual answers, reference and held-out preparation, frozen matched trials.
+- `baselines/` — LRE, RAVEL/MDAS and GFR adapters.
+- `experiments/` — reading, writing, coordinate controls, ablation, position, interference, indirect QA and role composition.
+- `configs/` — immutable experiment settings and selected widths.
 - `tests/` — lightweight CPU regression tests.
 - `results/` — reviewed numerical results; unfinished results remain blank.
 
@@ -22,7 +22,7 @@ sca --list
 bash scripts/check.sh
 ```
 
-For GPU reproduction, install the relevant dependencies in requirements.txt and the pinned upstream baseline dependencies described in docs/upstream.md. Use the official checkpoints listed in `src/sca/models.py`. For already downloaded models, set SCA_MODEL_ROOT or individual SCA_*_PATH environment variables. The loader uses local snapshots; it does not automatically download weights.
+For GPU reproduction, install the relevant dependencies in requirements.txt and the pinned upstream baseline dependencies described in docs/upstream.md. Use the official checkpoints listed in `sca/models.py`. For already downloaded models, set SCA_MODEL_ROOT or individual SCA_*_PATH environment variables. The loader uses local snapshots; it does not automatically download weights.
 
 ## Run
 

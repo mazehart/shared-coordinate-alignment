@@ -6,7 +6,7 @@ import csv
 
 class ControlsTest(unittest.TestCase):
     def test_widths(self):
-        with (Path(__file__).resolve().parents[1] / "src/sca/config/selected_widths.csv").open() as f:
+        with (Path(__file__).resolve().parents[1] / "configs/selected_widths.csv").open() as f:
             rows = list(csv.DictReader(f))
         w = {(r["model"], r["attribute"]): (int(r["k_selected"]),) for r in rows}
         self.assertEqual(len(w), 21)
