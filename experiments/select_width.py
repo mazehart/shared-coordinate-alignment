@@ -1,18 +1,32 @@
-"""Recompute candidate matching for each extended vocabulary, without refitting any parameters."""
-from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
-from pathlib import Path
-import os,sys,json,time,torch,numpy as np,hashlib
-from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
-assert os.environ['CUDA_VISIBLE_DEVICES']==''
+"""Select SCA widths using reference-set balanced accuracy only."""
+import json
+import math
+import os
+import sys
+import time
+
+from common.paths import artifact
+
 here=artifact('lre_six_20261223/reference_selection')
 
-from common.models import SUBJECTS
+
+def select_width(curve):
+    """Keep the archived 5–100 curve, selecting the first maximum over 20–100."""
+    if len(curve) != 96 or not all(map(math.isfinite, curve)):
+        raise ValueError("Expected finite reference scores for widths 5 through 100")
+    return max(range(20, 101), key=lambda k: curve[k-5])
+
+
 def save(file,d):
  tmp=file.with_suffix('.tmp')
  tmp.write_text(json.dumps(d,ensure_ascii=False))
  tmp.replace(file)
-@torch.inference_mode()
 def run(m):
+ import numpy as np
+ import torch
+ from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
+ from common.models import SUBJECTS
+ here.mkdir(parents=True, exist_ok=True)
  t0=time.monotonic()
  def log(*a): print(m,round(time.monotonic()-t0,2),*a,flush=True)
  meta=json.loads((here.parent/'inputs'/(m+'.json')).read_text())
@@ -75,8 +89,15 @@ def run(m):
    S.addr_(X[:,j],C[:,j])
    win=S.argmax(1).numpy()
    curve.append(float(100*np.mean(np.bincount(ids[win==ids],minlength=len(v))/freq)))
-  best=int(np.argmax(curve))+5
+  best=select_width(curve)
   out[a]=dict(k=best,valid=len(ids),classes=len(v),curve=curve)
-  log(a,len(ids),len(v),best,max(curve))
+  log(a,len(ids),len(v),best,curve[best-5])
  save(here/f'k_{m}.json',out)
-for m in sys.argv[1:]:run(m)
+if __name__ == '__main__':
+    os.environ['CUDA_VISIBLE_DEVICES'] = ''
+    if not sys.argv[1:]:
+        raise SystemExit('Expected at least one model name')
+    import torch
+    with torch.inference_mode():
+        for model in sys.argv[1:]:
+            run(model)

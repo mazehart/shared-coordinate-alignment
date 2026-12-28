@@ -1,79 +1,43 @@
-# Reproduction Guide
+# Running the experiments
 
-## Installation
+[Results by figure and table](../results/README.md) · [Data layout](data.md) · [Baseline sources](../third_party/README.md)
 
-The repository is run in place; no package installation is needed. The core coordinate operations and CPU tests only require NumPy:
+## From a clean checkout
 
-```bash
-pip install numpy
-```
-
-For model-based experiments, install the dependencies in [requirements.txt](../requirements.txt) in a compatible GPU environment. See [baseline dependencies](upstream.md) for the pinned upstream versions.
-
-The model loader accepts local Hugging Face checkpoints via `SCA_MODEL_ROOT` or individual model path overrides. It can also use existing Hugging Face snapshots; weights are not bundled.
-
-## Quick Start
-
-The core coordinate replacement operation can be used independently of model loading. Given a representation, the reference mean, an orthonormal attribute basis, and target coordinates:
-
-```python
-import numpy as np
-from method.coordinates import replace
-
-state = np.array([1.0, 2.0, 3.0])
-mean = np.zeros(3)
-basis = np.array([[1.0], [0.0], [0.0]])
-target = np.array([4.0])
-
-edited = replace(state, mean, basis, target)
-print(edited)  # [4. 2. 3.]
-```
-
-The selected attribute coordinate changes; the orthogonal component remains unchanged.
-
-## Experiment Reproduction
-
-The full experiments require model checkpoints and the reference/held-out data and artifacts described in [Data and Reproducibility](data.md). The aggregate results are included; raw inputs, activation caches and model weights are not distributed in this repository.
+Run these commands at the repository root. The tests use NumPy on CPU.
 
 ```bash
-# List experiment commands
-python run.py --list
-
-# Verify the core implementation
+python3 -m pip install numpy
 bash scripts/check.sh
-
-# Validate reading from a prepared data root
-python run.py --data-root ./data coordinate-controls --check
-
-# Attribute writing and role composition
-CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 1 interference llama-8b
-CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 2 compose-roles qwen3-8b
-
-# A single generation run (one model and one seed)
-CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 0 indirect-qa glm4-9b
-
-# Full 27B evaluation requires all three frozen pairs.csv files
-# (three models × three seeds, 8,100 pairs in total).
-# Check the prepared data before scoring.
-python run.py --data-root ./data judge-indirect-qa data
-CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data judge-indirect-qa judge
+python3 run.py --list
 ```
 
-The experimental settings, including selected widths, are fixed in [configs/](../configs/). See the data guide before running against existing checkpoints or generating new ones.
+## With saved experiment records
 
-## Results and Commands
+Set `SCA_DATA_ROOT` to the directory containing `runs/` and `configs/`.
+The original model outputs and hidden states are separate from the [aggregate results](../results/).
+Use a working copy for commands that write experiment outputs.
 
-Preprocessing commands are listed by `python run.py --list`.
+```bash
+export SCA_DATA_ROOT=/path/to/data
+python3 run.py indirect-seven-report --check
+```
 
-| Result | Commands |
-|---|---|
-| [reading_baselines.csv](../results/reading_baselines.csv) | `select-width`, `read-attributes`, `industry-read`, `ravel-probe`, `lre-read`, `lre-read-industry`, `gfr-read` |
-| [writing_sca.csv](../results/writing_sca.csv) | `write-matched` |
-| [writing_baselines.csv](../results/writing_baselines.csv) | `lre-write`, `lre-write-industry`, `ravel-mdas`, `ravel-mdas-industry` |
-| [reading_coordinate_controls.csv](../results/reading_coordinate_controls.csv) | `coordinate-controls` |
-| [attribute_removal.csv](../results/attribute_removal.csv) | `attribute-ablation` |
-| [factual_layer_scan.csv](../results/factual_layer_scan.csv) | `layer-scan` |
-| [interference.csv](../results/interference.csv) | `interference` |
-| [indirect_qa.csv](../results/indirect_qa.csv) | `indirect-qa`, `judge-indirect-qa` |
-| [role_composition.csv](../results/role_composition.csv) | `compose-roles` |
-| [position_agreement.csv](../results/position_agreement.csv) | `name-position`, `position-summary` |
+The [seven-attribute report](../tools/indirect_seven_report.py) compares the saved
+judgments in `runs/explore7/indirect_seven_olmo_v4/` with [the published rates](../results/indirect_seven.csv).
+The [alignment check](../experiments/coordinate_controls.py) also needs PyTorch and the cached states.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 run.py coordinate-controls --check
+```
+
+## Model runs
+
+Set `SCA_MODEL_ROOT` to the directory containing the [model checkpoints](../common/models.py).
+Model inference requires a GPU and the relevant [prepared inputs](data.md).
+For GFR, also prepare the [external probe](../third_party/README.md#gfr).
+
+The [command list](../configs/commands.json) maps each experiment to its module and working directory.
+The [experiment settings](../configs/experiment.json) and [selected dimensions](../configs/selected_widths.csv)
+specify the configuration used for the reported results.

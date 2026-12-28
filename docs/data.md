@@ -1,17 +1,17 @@
-# Data and reproducibility
+# Final experiment data
 
-Set `SCA_DATA_ROOT` or pass `python run.py --data-root PATH`. The directory is local, excluded from Git and separate from the source code. It may be placed on any machine. The original cache keys remain inside `data/runs` to preserve compatibility with historical metadata; no source code is executed from those paths except the upstream baseline dependencies.
+[Code and results by figure and table](../results/README.md)
 
-- `configs/pantheon_unique_names.json`: authorized name inventory.
-- `runs/subspace_even_*`: reference lists and six attribute basis tensors.
-- `runs/name_single_20261223_s012`: frozen test plans and per-draw carrier/deletion scores.
-- `runs/name_write_six_20261223`: supplementary fixed-width carrier scores.
-- `runs/lre_six_20261223`: fixed trial manifests, held-out states, word states, LRE/RAVEL test pairs and baseline artifacts.
-- `runs/industry_7`: industry extension inputs and cached scores.
-- `runs/explore7`: frozen experiment records (including provider profiles and indirect-answer pairs).
+The local data directory (`SCA_DATA_ROOT`, default `./data`) preserves the original relative paths of the experiment files. It is excluded from Git. The [configuration](../configs/experiment.json) and [selected dimensions](../configs/selected_widths.csv) identify the settings used for the final results.
 
-Large upstream training checkpoints and Jacobian caches can be regenerated using the corresponding baseline commands; they are not included in the Git repository. Raw names, model responses and tensors are not published in Git. The independent local data snapshot is for the owner's research use only.
+| Path under `data/` | Contents |
+|---|---|
+| `configs/` | Original list of 11,311 names |
+| `code/`, `tools/`, `data/`, `selection/`, `runs/official_20261208/` | Source snapshots, inputs, calibration shards and layer selection |
+| `runs/even_names_*`, `runs/all_answers_*`, `runs/subspace_even_*` | Sampling order, original answers, reference lists and attribute directions |
+| `runs/*_curve_mean_*` | Layer, context and position ablation outputs |
+| `runs/name_single_20261223_s012/`, `runs/industry_7/` | Test draws, input scores and industry records |
+| `runs/lre_six_20261223/`, `runs/gfr_matched/` | Readout states, classifiers, matched pairs, method outputs and original scripts |
+| `runs/explore7/` | Matched SCA writing, interference, indirect questions, attribute composition and controls |
 
-The selected-width and role protocols are fixed by the files in `configs/`. Use fresh output data for reruns where existing historical checkpoints use a different fingerprint. No model weights are bundled.
-
-The local snapshot includes the exact adapted upstream Python files, frozen pairs and basis tensors. The LRE Jacobian caches and RAVEL weights are not part of this lightweight snapshot. Use a separate output directory for clean training; this snapshot is sufficient for CPU coordinate validation and frozen answer audit.
+The saved outputs support checking the paper without model inference. New inference or training requires external model weights and may require regenerating intermediate training caches. Use a separate working copy for any command that creates or updates experiment outputs.

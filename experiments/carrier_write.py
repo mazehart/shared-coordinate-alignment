@@ -1,16 +1,11 @@
-"""Which attributes does putting in one value bring along? Every value of every attribute, one at a time, put into the
-average person : the edit counterpart of the deletion table.
+"""Score candidate answers after writing one attribute value at a time.
 
-One value at a time over all seven attributes, at one setting: layer 8 (every attribute is still
-to be read there; domain is read first, at 8-11) and k = 20 directions (where the one-attribute edit reached its
-plateau, 0.93). In the state after layer 8: every token of the name, the identifying part set to what every name shares
-(the average person); the name's last token, + c_a(v) = s_a ((h(v) - mean over a's values of h) V_a) V_a^T (h(v): the
-value put in alone, last token; V_a: a's first 20 directions; s_a: the people's differences over the values', on V_a).
-Birth years written as decades ("189" -> "1890s"; they do not go in, kept as a stated shortfall). Carriers: the 100
-names of the deletions (not on the 3,000 list, seed 0). Rows: untouched; average person; each value of each attribute.
-Read: every attribute's option log-probabilities (cached prompt, then each option).
-
-    python run.py carrier-write --shard 0/3 --out <file.pt> --gpu 1"""
+For the names listed under "new" in the PLAN file, reset the identifying
+coordinates of each name token to their inventory means. Add the scaled
+concept projection for one value at the final name token. Save log
+probabilities for each queried attribute under the original, reset-only
+and edited conditions.
+"""
 from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import argparse
 import json
@@ -23,7 +18,7 @@ R1 = 'runs/subspace_even_llama-8b_20261119_01'
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', default='llama-8b')
-    parser.add_argument('--runs', default=R1)                 # 2026-11-20: the subspace run (other models)
+    parser.add_argument('--runs', default=R1)                 # Directory of attribute bases
     parser.add_argument('--names-file', default='configs/pantheon_unique_names.json')
     parser.add_argument('--list', default='runs/subspace_even_llama-8b_20261119_01/list.json')
     parser.add_argument('--layer', type=int, default=8)

@@ -1,4 +1,10 @@
-"""Selected-width Table 4. CPU only; no model loading."""
+"""Check balanced reading accuracy at each attribute's selected dimension.
+
+Project cached states onto the selected directions on CPU. For each draw,
+keep name coordinates fixed and compare aligned scores with those from
+100 permutations and 100 rotations of the concept coordinates. With
+--check, validate only the aligned scores.
+"""
 from common.paths import artifact, DATA_ROOT, RUNS, PROJECT, WIDTHS, single_gpu_visible
 import os
 os.environ.update(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2')

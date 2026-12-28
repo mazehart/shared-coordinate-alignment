@@ -12,6 +12,10 @@ baselines import are included. Each keeps its own license; the noncommercial ter
 | `pyvene/` | [stanfordnlp/pyvene](https://github.com/stanfordnlp/pyvene) | `d29f9591ca61753d66ba25f6cc3a4c05bab48480` | `pyvene/` | Apache 2.0, [pyvene/LICENSE](pyvene/LICENSE) |
 | `baukit/` | [davidbau/baukit](https://github.com/davidbau/baukit) | `9d51abd51ebf29769aecc38c4cbef459b731a36e` | `baukit/nethook.py` | MIT, declared in [baukit/setup.cfg](baukit/setup.cfg); the repository has no license file |
 
-The GFR probe comes from [shauli-ravfogel/geometric-recall-neurips](https://github.com/shauli-ravfogel/geometric-recall-neurips)
-at `7011b785877e855ed9d1b63c0ce10be1b7ae2038`. Place its `probe/` package under `data/runs/gfr_matched/read/`
-before running `baselines/gfr/read.py`.
+## GFR
+
+The [GFR adapter](../baselines/gfr/read.py) uses the upstream
+[probe package at commit `7011b78`](https://github.com/shauli-ravfogel/geometric-recall-neurips/tree/7011b785877e855ed9d1b63c0ce10be1b7ae2038/probe).
+Place `__init__.py`, `data.py`, `metrics.py` and `probes.py` from that package in
+`runs/gfr_matched/read/probe/` under the [experiment data root](../docs/data.md).
+The original experiment directory already contains these files.

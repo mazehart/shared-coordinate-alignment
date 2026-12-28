@@ -54,11 +54,17 @@
   "indirect": {
     "questions_per_attribute": 3,
     "attributes": [
-      "city",
       "country",
-      "occupation"
+      "city",
+      "continent",
+      "occupation",
+      "industry",
+      "domain",
+      "gender"
     ],
     "judge": "Qwen/Qwen3.6-27B",
+    "second_judge": "allenai/Olmo-3-7B-Instruct",
+    "gender_task": "pronouns",
     "thinking": false
   },
   "role": {

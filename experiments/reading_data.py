@@ -26,7 +26,7 @@ def widths(path=WIDTHS):
     assert len(rows)==63
     return w
 
-from common.metrics import ba, proper_rotation, retention, deletion_rows
+from common.metrics import ba, proper_rotation
 
 class Reading:
     def __init__(self,runroot,m):

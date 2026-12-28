@@ -1,0 +1,7 @@
+model,layer,ablation,default_drop_pct,contexts_drop_pct,middle_drop_pct,end_drop_pct
+llama-8b,8,identifying,68.9,61.0,68.1,73.7
+llama-8b,8,random,17.8,14.0,20.8,21.8
+qwen3-8b,13,identifying,63.3,58.1,60.5,71.3
+qwen3-8b,13,random,16.7,21.1,15.6,27.2
+glm4-9b,15,identifying,64.5,51.9,59.3,69.5
+glm4-9b,15,random,22.5,13.9,20.2,18.9

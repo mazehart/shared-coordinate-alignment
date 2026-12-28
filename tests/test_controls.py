@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from common.metrics import ba, proper_rotation, retention, deletion_rows
+from common.metrics import ba, proper_rotation
 from pathlib import Path
 import csv
 
@@ -19,12 +19,5 @@ class ControlsTest(unittest.TestCase):
         r = proper_rotation(np.random.default_rng(7), 21)
         np.testing.assert_allclose(r.T @ r, np.eye(21), atol=1e-12)
         self.assertAlmostEqual(np.linalg.det(r), 1)
-    def test_retention(self):
-        x = np.array([[1., 2., 4.], [0., 2., 1.], [4., 3., 1.]], dtype=np.float64)
-        self.assertAlmostEqual(retention(x, x), 1)
-        self.assertAlmostEqual(retention(x, x * .3 + np.array([7., 2., 1.])), .3)
-        self.assertAlmostEqual(retention(x, np.ones_like(x)), 0)
-    def test_matched_deletion_rows(self):
-        self.assertEqual(deletion_rows('country', 55, 8), [('none', None, 0), ('country', 8, 55), ('random', 8, 55)])
 
 if __name__ == '__main__': unittest.main()

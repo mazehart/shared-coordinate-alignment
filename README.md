@@ -1,5 +1,7 @@
 # Shared Coordinates Between Names and Attribute Concepts in Language Models
 
+[Results by figure and table](results/README.md) · [Reproduction](docs/reproduction.md) · [Data layout](docs/data.md)
+
 English | [中文](README_zh.md)
 
 A language model can tell you that Marie Curie was a physicist. It also has a representation of the word *Physicist* on its own. This repository contains the code for Shared Coordinate Alignment (SCA), which tests whether the name and the word share coordinates inside the model.
@@ -11,9 +13,9 @@ A language model can tell you that Marie Curie was a physicist. It also has a re
 For each attribute, such as occupation or birth city, SCA takes gradients of the model's answer scores with respect to the name's hidden state. The leading directions of those gradients form a basis for that attribute. Names and isolated words are projected onto the same basis, with no learned map between them.
 
 - **Reading:** rank candidate words by how well their coordinates match the name's.
-- **Writing:** replace the name's coordinates with those of a target word, leave the rest of the state unchanged, and ask the question again.
+- **Writing:** write the target word’s coordinates into the corresponding attribute subspace of the name’s hidden state. Leave the rest of the state unchanged and ask the question again.
 
-The replacement step is `replace` in [method/coordinates.py](method/coordinates.py).
+The `replace` function in [method/coordinates.py](method/coordinates.py) implements this writing step.
 
 ## Results
 
@@ -23,42 +25,35 @@ Reading, balanced accuracy (%):
 
 | Model | RAVEL | LRE | GFR | SCA |
 |---|---:|---:|---:|---:|
-| Llama | 51.39 | 48.61 | 53.22 | **61.69** |
-| Qwen | 44.73 | 44.19 | 50.24 | **58.86** |
-| GLM | 48.95 | 39.22 | 47.99 | **58.91** |
+| Llama 3.1 8B | 51.39 | 48.61 | 53.22 | **61.69** |
+| Qwen3 8B | 44.73 | 44.19 | 50.24 | **58.86** |
+| GLM-4 9B | 48.95 | 39.22 | 47.99 | **58.91** |
 
 SCA is strongest on birth city, birth country and occupation. The RAVEL probe reads gender and occupational domain better in all three models.
 
 Writing, how often the target ranks first among the candidate answers after the edit (%):
 
-| Model | LRE | SCA |
-|---|---:|---:|
-| Llama | 45.69 | **83.94** |
-| Qwen | 47.08 | **85.35** |
-| GLM | 44.19 | **72.50** |
+| Model | RAVEL | LRE | SCA |
+|---|---:|---:|---:|
+| Llama 3.1 8B | 17.14 | 45.69 | **83.94** |
+| Qwen3 8B | 22.62 | 47.08 | **85.35** |
+| GLM-4 9B | 18.74 | 44.19 | **72.50** |
 
-RAVEL writing runs are not finished, so they are left out here. Per-attribute numbers are in [results/](results/README.md).
+Per-attribute numbers are in [results/](results/README.md).
 
 ## Getting started
 
-Run everything from the repository root; there is no package to install. The unit tests only need NumPy and run on a CPU:
+Run the CPU tests and list the available experiments from the repository root.
 
 ```bash
-pip install numpy
+python3 -m pip install numpy
 bash scripts/check.sh
+python3 run.py --list
 ```
 
-The experiments also need a GPU, the packages in `requirements.txt`, model weights, and prepared data:
-
-```bash
-pip install -r requirements.txt
-export SCA_MODEL_ROOT=/path/to/models
-
-python run.py --list
-CUDA_VISIBLE_DEVICES=0 python run.py --data-root ./data --seed 1 interference llama-8b
-```
-
-Model weights, name lists and cached hidden states are not in this repository, so the experiments will not run from a fresh clone alone. [docs/data.md](docs/data.md) describes the expected files, and [docs/reproduction.md](docs/reproduction.md) lists the command behind each result.
+The [result tables](results/README.md) are included. For model runs, see the
+[experiment instructions](docs/reproduction.md) and [GFR dependency](third_party/README.md#gfr).
+Raw records and model weights are stored separately.
 
 ## Code layout
 
@@ -69,12 +64,8 @@ Model weights, name lists and cached hidden states are not in this repository, s
 | `preprocessing/` | name sampling, model answers and test pairs |
 | `experiments/` | controls, ablations, indirect questions and role construction |
 | `common/` | model loading, scoring, metrics and paths |
-| `tools/` | audits and one-off checks |
+| `tools/` | result aggregation and vocabulary splits |
 | `configs/`, `results/` | fixed settings and aggregate results |
-
-## Paper
-
-The manuscript is in preparation. A citation will be added when it is available.
 
 ## License
 

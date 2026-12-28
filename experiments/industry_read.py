@@ -11,7 +11,8 @@ import sys
 from collections import Counter,defaultdict
 from pathlib import Path
 
-assert os.environ.get('CUDA_VISIBLE_DEVICES')==''
+os.environ['CUDA_VISIBLE_DEVICES']=''
+from experiments.select_width import select_width
 import numpy as np
 
 D=artifact('industry_7/read')
@@ -176,7 +177,7 @@ def matching():
         S.addr_(H[:,j],C[:,j])
         win=S.argmax(1).numpy()
         curve.append(float(100*np.mean(np.bincount(ids[win==ids],minlength=len(known))/counts)))
-    k=int(np.argmax(curve))+5
+    k=select_width(curve)
     if smoke:
         prev=load(OLD/'reference_selection'/f'k_{m}.json')[attr]
         assert prev['k']==k,(prev['k'],k)

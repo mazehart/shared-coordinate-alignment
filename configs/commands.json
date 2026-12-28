@@ -19,10 +19,6 @@
     "module": "method.attribute_basis",
     "cwd": "."
   },
-  "deletion": {
-    "module": "experiments.deletion",
-    "cwd": "."
-  },
   "carrier-write": {
     "module": "experiments.carrier_write",
     "cwd": "."
@@ -41,10 +37,6 @@
   },
   "industry-answers": {
     "module": "preprocessing.industry_answers",
-    "cwd": "runs/industry_7/qa"
-  },
-  "audit-industry": {
-    "module": "tools.industry_audit_answers",
     "cwd": "runs/industry_7/qa"
   },
   "industry-basis-report": {
@@ -79,14 +71,6 @@
     "module": "preprocessing.extract_states",
     "cwd": "runs/lre_six_20261223/probe"
   },
-  "probe-diagnostic": {
-    "module": "tools.ravel_probe_diagnostic",
-    "cwd": "runs/lre_six_20261223/probe"
-  },
-  "probe-coordinates": {
-    "module": "experiments.probe_coordinates",
-    "cwd": "runs/lre_six_20261223/probe"
-  },
   "build-labels": {
     "module": "preprocessing.build_labels",
     "cwd": "runs/lre_six_20261223"
@@ -99,22 +83,6 @@
     "module": "experiments.select_width",
     "cwd": "runs/lre_six_20261223"
   },
-  "evaluate-reading": {
-    "module": "experiments.evaluate_reading",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "position-fixed-width": {
-    "module": "experiments.position_fixed_width",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "audit-tokens": {
-    "module": "tools.gfr_audit_tokens",
-    "cwd": "runs/gfr_matched/read"
-  },
-  "tie-check": {
-    "module": "tools.gfr_tie_check",
-    "cwd": "runs/gfr_matched/read"
-  },
   "write-attributes": {
     "module": "method.write_attributes",
     "cwd": "runs/explore7"
@@ -125,10 +93,6 @@
   },
   "provider-profiles": {
     "module": "experiments.provider_profiles",
-    "cwd": "runs/explore7"
-  },
-  "role-reference": {
-    "module": "experiments.role_reference",
     "cwd": "runs/explore7"
   },
   "compose-roles": {
@@ -147,12 +111,12 @@
     "module": "experiments.judge_indirect_qa",
     "cwd": "runs/explore7"
   },
-  "coordinate-controls": {
-    "module": "experiments.coordinate_controls",
+  "indirect-seven-report": {
+    "module": "tools.indirect_seven_report",
     "cwd": "runs/explore7"
   },
-  "attribute-ablation": {
-    "module": "experiments.attribute_ablation",
+  "coordinate-controls": {
+    "module": "experiments.coordinate_controls",
     "cwd": "runs/explore7"
   },
   "position-prompts": {
@@ -179,10 +143,6 @@
     "module": "baselines.lre.write",
     "cwd": "runs/lre_six_20261223"
   },
-  "gfr-verify": {
-    "module": "tools.gfr_verify",
-    "cwd": "runs/gfr_matched/read"
-  },
   "lre-fit-matched": {
     "module": "baselines.lre.read_adapter",
     "cwd": "runs/lre_six_20261223"
@@ -190,14 +150,6 @@
   "ravel-probe": {
     "module": "baselines.ravel.probe",
     "cwd": "runs/lre_six_20261223/probe"
-  },
-  "lre-validate": {
-    "module": "tools.lre_validate",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "lre-audit": {
-    "module": "tools.lre_audit",
-    "cwd": "runs/lre_six_20261223"
   },
   "ravel-mdas": {
     "module": "baselines.ravel.mdas",
@@ -217,14 +169,6 @@
   },
   "lre-write-industry": {
     "module": "baselines.lre.industry_write",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "lre-preflight-industry": {
-    "module": "tools.lre_industry_preflight",
-    "cwd": "runs/lre_six_20261223"
-  },
-  "lre-audit-industry": {
-    "module": "tools.lre_industry_audit",
     "cwd": "runs/lre_six_20261223"
   }
 }
